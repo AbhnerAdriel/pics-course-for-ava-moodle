@@ -381,6 +381,60 @@
     box-shadow: 0 8px 24px rgba(17, 64, 49, .06);
 }
 
+/* Download direto de todos os slides, disponível também sem geração no navegador. */
+[data-unit] #pagina-conteudo[data-content-design] .pics-slide-download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    padding: 18px 0 24px;
+    border-top: 1px solid var(--unit-line);
+}
+[data-unit] #pagina-conteudo[data-content-design] .pics-slide-download__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 12px 20px;
+    color: #fff;
+    background: var(--unit-green);
+    border: 1px solid var(--unit-green);
+    border-radius: 4px 18px 4px 18px;
+    font: 700 15px/1.5 var(--fonte-auxiliar);
+    text-align: center;
+    text-decoration: none;
+}
+[data-unit] #pagina-conteudo[data-content-design] .pics-slide-download__button svg {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+[data-unit] #pagina-conteudo[data-content-design] .pics-slide-download__button:hover {
+    color: var(--unit-green);
+    background: var(--unit-paper);
+}
+[data-unit] #pagina-conteudo[data-content-design] .pics-slide-download__button:focus-visible {
+    outline: 3px solid var(--unit-ochre);
+    outline-offset: 4px;
+}
+[data-unit] #pagina-conteudo[data-content-design] .pics-slide-download__info {
+    color: var(--unit-muted);
+    font: 400 14px/1.6 var(--fonte-conteudo-dinamico);
+}
+@media (max-width: 540px) {
+    [data-unit] #pagina-conteudo[data-content-design] .pics-slide-download__button { width: 100%; }
+}
+@media print {
+    [data-unit] #pagina-conteudo[data-content-design] .pics-slide-download { display: none; }
+}
+
 /* Sinalização editorial do bônus nas diretrizes da Unidade 1, sem ação de clique. */
 [data-unit="unidade-1"] #pagina-conteudo.pagina-politicas-pics[data-content-design] .unit-bonus-marker {
     display: flex;

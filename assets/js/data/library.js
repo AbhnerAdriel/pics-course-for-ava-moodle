@@ -1,5 +1,6 @@
 import {appConfig} from '../config.js';
 import {course} from './course.js';
+import {slideDecks} from './slide-decks.js';
 
 export const artifactTypes = Object.freeze([
     {id: 'pdf', label: 'PDF'},
@@ -21,6 +22,16 @@ export const libraryCategories = Object.freeze([
 // Cada entrada representa um recurso único, mesmo quando citado em várias aulas.
 // URLs e arquivos são os utilizados nas unidades; os materiais pendentes usam a configuração comum.
 const records = [
+    ...Object.entries(slideDecks).map(([id, deck]) => ({
+        id: `slides-${id}`,
+        unit: deck.unit,
+        page: deck.page,
+        title: deck.title,
+        file: deck.file,
+        type: 'pdf',
+        category: deck.unit === 'unidade-2' ? 'plantas' : 'politicas',
+        description: `Apresentação completa com ${deck.pages} slides, preservando o conteúdo e o visual da aula. Um slide por página.`,
+    })),
     {id: 'hq-pics', unit: 'unidade-1', page: 2, category: 'fundamentos', type: 'pdf', title: 'O que são Práticas Integrativas e Complementares em Saúde (PICS)', description: 'História em quadrinhos sobre as PICS e o papel dos agentes de saúde no cuidado integral.', url: './assets/flipbook/pdf/HQ_page-0001.pdf', image: './assets/flipbook/pdf/HQ_page-0001.flipbook/pages/page-001.webp'},
     {id: 'linha-do-tempo', unit: 'unidade-1', page: 8, category: 'politicas', type: 'pdf', title: 'Linha do tempo das PICS no Brasil', description: 'Material da CNPICS com os principais marcos da trajetória das práticas integrativas no SUS.', url: './assets/documents/unidade-1/linha-do-tempo-cnpics.pdf', image: './assets/images/unidades/unidade-01/historico-pics-sus.jpg'},
     {id: 'video-cuidados', unit: 'unidade-1', page: 3, category: 'fundamentos', type: 'video', title: 'Abordagens de cuidado integral — vídeo de exemplo', description: 'Vídeo de exemplo atualmente incorporado à aula sobre cuidado integral e aspectos biopsicossociais.', url: 'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?rel=0'},

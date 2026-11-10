@@ -60,7 +60,7 @@ test('preserva o texto da fonte mantido após a remoção da avaliação e a sub
     assert.deepEqual(unitTwoQuestions, originalText.questions, 'Questões, alternativas, gabarito e devolutivas devem manter o conteúdo da fonte.');
 });
 
-test('todos os recursos locais existem e os oito documentos são PDFs válidos', () => {
+test('todos os recursos locais existem e os nove documentos são PDFs válidos', () => {
     const html = unitTwo.pages.map((page) => page.html).join(' ');
     const documents = new Set();
     for (const match of html.matchAll(/(?:src|href)="(\.\/assets\/[^"#]+)"/g)) {
@@ -71,7 +71,7 @@ test('todos os recursos locais existem e os oito documentos são PDFs válidos',
             assert.equal(readFileSync(file).subarray(0, 5).toString(), '%PDF-');
         }
     }
-    assert.equal([...documents].filter((file) => file.startsWith('./assets/documents/unidade-2/')).length, 8);
+    assert.equal([...documents].filter((file) => file.startsWith('./assets/documents/unidade-2/')).length, 9);
     assert.ok(documents.has('./assets/flipbook/pdf/HQ_page-0001.pdf'));
 });
 

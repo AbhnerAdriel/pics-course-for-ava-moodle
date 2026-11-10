@@ -1,3 +1,5 @@
+import {slideDownload} from '../../components/slide-download.js';
+
 export const unitOne = {
     slug: 'unidade-1',
     eyebrow: 'Unidade 1',
@@ -642,6 +644,7 @@ export const unitOne = {
                     <p class="pics-policy-slider__status" aria-live="polite"><span class="sr-only">Conjunto </span><span data-slide-status>1 de 4</span></p>
                     <button type="button" data-slide-next>Próximo <span aria-hidden="true">→</span></button>
                 </footer>
+                ${slideDownload('directives')}
             </section>
 
             <section class="conteudo-texto-corrido" aria-labelledby="unidade-1-pagina-6-politicas-titulo">
@@ -718,6 +721,7 @@ export const unitOne = {
                     <p class="pics-policy-slider__status" aria-live="polite"><span class="sr-only">Política </span><span data-slide-status>1 de 5</span></p>
                     <button type="button" data-slide-next>Próxima <span aria-hidden="true">→</span></button>
                 </footer>
+                ${slideDownload('policies')}
             </section>
 
             <section class="conteudo-texto-corrido" aria-labelledby="unidade-1-pagina-6-direitos-titulo">

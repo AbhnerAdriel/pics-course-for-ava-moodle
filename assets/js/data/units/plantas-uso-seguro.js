@@ -1,3 +1,5 @@
+import {slideDownload} from '../../components/slide-download.js';
+
 // Transcrição do infográfico figura2-plantas-uso-seguro.png, organizada em slides.
 const slides = [
     {
@@ -86,6 +88,7 @@ export function plantSafetyCarousel() {
             <p class="pics-policy-slider__status" data-slide-status aria-live="polite" aria-atomic="true">1 de ${slides.length}</p>
             <button type="button" data-slide-next aria-label="Mostrar próxima página sobre uso seguro de plantas">Próxima <span aria-hidden="true">→</span></button>
         </div>
+        ${slideDownload('plantSafety')}
         <figcaption id="u2-plant-safety-caption">Figura 2 – Uso seguro de plantas medicinais: orientações de coleta, preparo, armazenamento e prevenção de riscos.</figcaption>
     </figure>`;
 }

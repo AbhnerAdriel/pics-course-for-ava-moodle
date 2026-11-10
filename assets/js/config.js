@@ -17,7 +17,7 @@ export const appConfig = Object.freeze({
     }, // PDFs compartilhados pelas aulas e pela biblioteca da Unidade 3.
     unitFourForumUrl: '',
     unitFourVideoUrl: '', // URL do VA4 finalizado (arquivo de vídeo ou URL de incorporação).
-    welcomeFormUrl: '',
+    welcomeFormUrl: 'https://docenciaimpar.com.br/mod/feedback/view.php?id=11',
     storageKey: 'pics-spa:v1:progress',
     instanceId: '', // opcional: use um identificador único quando o mesmo pacote for reutilizado
 });

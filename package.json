@@ -6,6 +6,7 @@
   "description": "SPA acessível e compatível com publicação como pacote HTML no Moodle.",
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "export:slides": "node scripts/export-slide-pdfs.mjs",
     "test": "node --test",
     "validate": "node scripts/validate.mjs",
     "check": "npm run validate && npm test"

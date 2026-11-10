@@ -96,6 +96,16 @@ Todas compartilham fundo suave, borda esquerda de 4px, cantos assimétricos e o 
 
 Ícones existentes podem acompanhar o texto, com `alt=""` quando forem decorativos. Nas caixas antigas, o adaptador identifica o propósito pelo rótulo e pelas classes existentes; em conteúdo novo, prefira declarar `data-callout` explicitamente. Não inventar avisos clínicos, novidades ou informações para preencher uma variante: cada caixa deve refletir o conteúdo disponível.
 
+## Slides para download
+
+As apresentações da página 6 da Unidade 1 (diretrizes e políticas) e da página 2 da Unidade 2 (plantas medicinais) oferecem o botão **Baixar slides em PDF**, abaixo dos controles. O componente `assets/js/components/slide-download.js` usa os tokens editoriais, um ícone decorativo, foco visível e um link nativo com `download`. Em telas pequenas, o botão ocupa toda a largura. O texto de apoio informa o total de slides e a organização de uma página por slide.
+
+Os PDFs locais mantêm o layout de desktop dos painéis, incluindo textos, fontes incorporadas, cores e fundos. Cada página acompanha a altura do respectivo slide, evitando cortes nos painéis maiores. Os controles de navegação ficam na página do curso. Os arquivos também estão no catálogo da Biblioteca e funcionam sem serviços externos.
+
+Depois de alterar o conteúdo ou o estilo desses slides, execute `npm run export:slides` para atualizar os PDFs. O exportador usa o próprio DOM da aplicação e requer Node 22 ou superior e Chrome/Edge instalado; `BROWSER_BIN` permite indicar o executável. A aplicação publicada não depende dessas ferramentas. O cadastro compartilhado fica em `assets/js/data/slide-decks.js`.
+
+Para conferir imagens dos slides, botões em 1440px e 390px e o download pelo navegador, defina `SLIDE_PREVIEW_DIR` como um diretório temporário antes de executar o exportador. Essa opção salva as prévias e confirma que o arquivo baixado é idêntico ao PDF publicado.
+
 ## Limites das variações
 
 - Manter fundos brancos e claros; usar cores sólidas principalmente nas pequenas etiquetas.
