@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {course, unitsBySlug} from '../assets/js/data/course.js';
 import {libraryArtifacts, buildLibraryArtifacts, filterLibraryArtifacts} from '../assets/js/data/library.js';
+import {libraryPreviews} from '../assets/js/data/library-previews.js';
 import {renderHome, bindHome} from '../assets/js/views/home-view.js';
 import {libraryPage, renderLibrary, renderLibraryResults} from '../assets/js/views/library-view.js';
 import {parseRoute} from '../assets/js/core/router.js';
@@ -82,6 +84,45 @@ test('todo material tem imagem, nome, descrição e uma origem válida; todos os
             assert.equal(readFileSync(file).subarray(0, 5).toString('ascii'), '%PDF-', artifact.id);
         }
     }
+});
+
+test('cada PDF tem uma miniatura WebP vinculada ao arquivo atual e cada vídeo e link tem ilustração própria', () => {
+    assert.equal(Object.keys(libraryPreviews).length, libraryArtifacts.length);
+    assert.equal(new Set(libraryArtifacts.map(item => item.image)).size, libraryArtifacts.length);
+    for (const artifact of libraryArtifacts) {
+        const preview = libraryPreviews[artifact.id];
+        assert.equal(artifact.image, preview.image, artifact.id);
+        assert.ok(artifact.imageWidth > 0 && artifact.imageHeight > 0, artifact.id);
+        assert.match(artifact.image, /^\.\/assets\/images\/library\/[^/]+\.webp$/);
+        const image = readFileSync(new URL(`../${artifact.image.slice(2)}`, import.meta.url));
+        // Todos os tipos usam imagens raster, inclusive em servidores que restringem SVG.
+        assert.equal(image.subarray(0, 4).toString(), 'RIFF', artifact.id);
+        assert.equal(image.subarray(8, 12).toString(), 'WEBP', artifact.id);
+        if (artifact.type === 'pdf') {
+            assert.equal(preview.source, artifact.url, artifact.id);
+            const pdf = readFileSync(new URL(`../${artifact.url.slice(2)}`, import.meta.url));
+            assert.equal(preview.sha256, createHash('sha256').update(pdf).digest('hex'),
+                `${artifact.id}: execute npm run export:library após atualizar o PDF`);
+            assert.equal(Math.max(artifact.imageWidth, artifact.imageHeight), 960, artifact.id);
+        } else {
+            assert.equal(artifact.imageWidth, 640, artifact.id);
+            assert.equal(artifact.imageHeight, 480, artifact.id);
+        }
+        const html = renderLibraryResults([artifact]);
+        assert.ok(html.includes(`width="${artifact.imageWidth}" height="${artifact.imageHeight}"`));
+        // Os selos ficam junto do título, preservando toda a imagem da primeira página.
+        const imageRegion = html.match(/<div class="biblioteca-card__imagem">([\s\S]*?)<\/div>/)?.[1];
+        assert.doesNotMatch(imageRegion, /biblioteca-card__tipo|biblioteca-card__unidade/);
+    }
+});
+
+test('uma troca de PDF na configuração usa a ilustração do tipo até gerar a capa do novo arquivo', () => {
+    const changed = buildLibraryArtifacts({unitThreeDocuments: {
+        'u3-arte-da-meditacao-goleman.pdf': 'https://example.org/outro-documento.pdf',
+    }}).find(item => item.id === 'arte-meditacao');
+    assert.equal(changed.image, './assets/images/library/tipo-pdf.webp');
+    assert.notEqual(changed.image, libraryPreviews['arte-meditacao'].image);
+    assert.ok(existsSync(new URL(`../${changed.image.slice(2)}`, import.meta.url)));
 });
 
 test('os quatro filtros se combinam e a busca tolera acentos, espaços e maiúsculas', () => {

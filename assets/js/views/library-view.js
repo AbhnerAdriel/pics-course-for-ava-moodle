@@ -28,11 +28,13 @@ function artifactActions(artifact) {
 function artifactCard(artifact) {
     return `<li><article class="biblioteca-card" aria-labelledby="artifact-${artifact.id}">
         <div class="biblioteca-card__imagem">
-            <img src="${escapeText(artifact.image)}" alt="" loading="lazy" decoding="async" width="640" height="360">
-            <span class="biblioteca-card__tipo">${libraryIcon(artifact.type)}${artifact.typeLabel}</span>
-            <span class="biblioteca-card__unidade">${artifact.unitLabel}</span>
+            <img src="${escapeText(artifact.image)}" alt="" loading="lazy" decoding="async" width="${artifact.imageWidth}" height="${artifact.imageHeight}">
         </div>
         <div class="biblioteca-card__conteudo">
+            <div class="biblioteca-card__metadados">
+                <span class="biblioteca-card__tipo">${libraryIcon(artifact.type)}${artifact.typeLabel}</span>
+                <span class="biblioteca-card__unidade">${artifact.unitLabel}</span>
+            </div>
             <span class="biblioteca-card__assunto">${artifact.categoryLabel}</span>
             <h3 id="artifact-${artifact.id}">${escapeText(artifact.title)}</h3>
             <p>${escapeText(artifact.description)}</p>

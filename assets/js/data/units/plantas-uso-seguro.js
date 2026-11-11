@@ -1,27 +1,32 @@
 import {slideDownload} from '../../components/slide-download.js';
+import {slideIllustration} from '../../components/slide-illustrations.js';
 
 // Transcrição do infográfico figura2-plantas-uso-seguro.png, organizada em slides.
 const slides = [
     {
         title: 'Horário ideal de coleta',
+        illustration: 'harvest',
         stage: 'Coleta',
         content: `<p>Manhã, após a evaporação do orvalho, ou no final da tarde, em dias ensolarados.</p>
             <p>Evite plantas úmidas para prevenir fermentação e fungos.</p>`,
     },
     {
         title: 'Partes da planta',
+        illustration: 'plantParts',
         stage: 'Coleta',
         content: `<p><strong>Flores:</strong> quando estiverem prestes a abrir.</p>
             <p><strong>Raízes e rizomas:</strong> no outono e no inverno, quando concentram mais princípios ativos.</p>`,
     },
     {
         title: 'Secagem imediata',
+        illustration: 'drying',
         stage: 'Após a colheita',
         content: `<p>Inicie a secagem no mesmo dia da colheita.</p>
             <p>Descarte folhas danificadas, furadas, mofadas ou com insetos.</p>`,
     },
     {
         title: 'Preparo seguro',
+        illustration: 'infusion',
         stage: 'Preparo',
         content: `<ul>
             <li>Use recipientes de vidro, esmalte ou inox. Evite alumínio.</li>
@@ -32,6 +37,7 @@ const slides = [
     },
     {
         title: 'Armazenamento',
+        illustration: 'storage',
         stage: 'Conservação',
         content: `<ul>
             <li>Mantenha as plantas limpas, secas e bem armazenadas, em local protegido da luz, umidade, insetos e contaminações.</li>
@@ -40,6 +46,7 @@ const slides = [
     },
     {
         title: 'Doses elevadas e plantas mofadas',
+        illustration: 'plantRisks',
         stage: 'Riscos do uso inadequado',
         warning: true,
         content: `<section><h5>Doses elevadas</h5>
@@ -49,6 +56,7 @@ const slides = [
     },
     {
         title: 'Identificação e interações',
+        illustration: 'identification',
         stage: 'Riscos do uso inadequado',
         warning: true,
         content: `<section><h5>Identificação incorreta</h5>
@@ -58,6 +66,7 @@ const slides = [
     },
     {
         title: 'Atenção especial:',
+        illustration: 'guidance',
         stage: 'Cuidados finais',
         warning: true,
         content: `<p>gestantes e pessoas em tratamento medicamentoso devem ter cuidado redobrado.</p>
@@ -72,12 +81,15 @@ export function plantSafetyCarousel() {
         </header>
         <div class="pics-policy-slider__viewport">
             ${slides.map((slide, index) => `<article class="u2-plant-safety__slide${slide.warning ? ' u2-plant-safety__slide--warning' : ''}" id="u2-plant-safety-panel-${index + 1}" role="tabpanel" tabindex="0" data-content-slide aria-labelledby="u2-plant-safety-tab-${index + 1}">
+                <div class="u2-plant-safety__main">
                 <div class="u2-plant-safety__lead">
                     ${slide.warning ? '<img src="./assets/images/icones-de-conteudo/atencao-icon.png" width="1254" height="1254" alt="" aria-hidden="true" loading="lazy" decoding="async">' : ''}
                     <p class="u2-plant-safety__step">${slide.stage} · ${String(index + 1).padStart(2, '0')}</p>
                 </div>
                 <h4>${slide.title}</h4>
                 <div class="u2-plant-safety__copy">${slide.content}</div>
+                </div>
+                ${slideIllustration(slide.illustration)}
             </article>`).join('')}
         </div>
         <div class="pics-policy-slider__controls">

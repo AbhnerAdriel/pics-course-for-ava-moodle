@@ -1,0 +1,57 @@
+/* Capa usada apenas na exportação dos PDFs; reutiliza o fundo real do slide. */
+[data-unit] #pagina-conteudo .pdf-cover {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 32px;
+    padding: 56px 72px !important;
+    border-radius: 0 30px 0 30px;
+    background-color: #f7f6f0;
+    color: #0a5d43;
+    font-family: var(--fonte-auxiliar);
+}
+
+[data-unit] #pagina-conteudo .pdf-cover__unit {
+    margin: 0;
+    color: #bb811d;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+[data-unit] #pagina-conteudo .pdf-cover__body {
+    align-self: center;
+    width: 92%;
+}
+
+[data-unit] #pagina-conteudo .pdf-cover__body::before {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-bottom: 24px;
+    background: #bb811d;
+}
+
+[data-unit] #pagina-conteudo .pdf-cover__title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #0a5d43;
+    font: 800 52px/1.12 var(--fonte-auxiliar);
+    letter-spacing: -.02em;
+    text-align: left;
+    text-indent: 0;
+    text-transform: none;
+}
+
+[data-unit] #pagina-conteudo .pdf-cover__footer {
+    padding-top: 18px;
+    border-top: 1px solid rgba(10, 93, 67, .2);
+    color: #536c5e;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}

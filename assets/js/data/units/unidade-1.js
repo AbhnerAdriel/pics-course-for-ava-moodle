@@ -1,4 +1,5 @@
 import {slideDownload} from '../../components/slide-download.js';
+import {slideIllustration} from '../../components/slide-illustrations.js';
 
 export const unitOne = {
     slug: 'unidade-1',
@@ -28,15 +29,15 @@ export const unitOne = {
                         </ul>
                     </div>
 
-                    <figure class="conteudo-texto-imagem-flex-imagem conteudo-figura unidade-1-figura unidade-1-figura--retrato" aria-labelledby="figura-8-unidade-1-titulo" aria-describedby="figura-8-unidade-1-subtitulo">
-                        <p id="figura-8-unidade-1-titulo" class="conteudo-figura-titulo">
-                            Figura 8 – Momento coletivo de relaxamento
+                    <figure class="conteudo-texto-imagem-flex-imagem conteudo-figura unidade-1-figura unidade-1-figura--retrato" aria-labelledby="figura-1-unidade-1-titulo" aria-describedby="figura-1-unidade-1-subtitulo">
+                        <p id="figura-1-unidade-1-titulo" class="conteudo-figura-titulo">
+                            Figura 1 – Momento coletivo de relaxamento
                         </p>
 
                         <img loading="lazy" decoding="async" src="./assets/images/unidades/unidade-01/figura-01-unidade-01.webp" width="3024" height="4032" alt="Pessoas repousam sobre colchonetes enquanto uma facilitadora permanece sentada à frente do grupo.">
 
-                        <figcaption id="figura-8-unidade-1-subtitulo" class="conteudo-figura-subtitulo">
-                            Participantes repousam sobre colchonetes, acompanhados por uma facilitadora.
+                        <figcaption id="figura-1-unidade-1-subtitulo" class="conteudo-figura-subtitulo">
+                            Fonte: Imagem Paulo R S Rocha
                         </figcaption>
                     </figure>
                 </div>
@@ -49,10 +50,10 @@ export const unitOne = {
                         <p>Ao longo da narrativa, você conhecerá personagens com diferentes histórias, culturas e experiências de vida, mostrando que as PICS acolhem a diversidade e ampliam as possibilidades de cuidado. A história apresenta práticas como fitoterapia, meditação, Yoga, Terapia Comunitária Integrativa, automassagem e práticas corporais da Medicina Tradicional Chinesa, evidenciando como podem ser integradas à atuação dos Agentes Comunitários de Saúde (ACS) e dos Agentes de Combate às Endemias (ACE).</p>
                     </div>
 
-                    <figure class="conteudo-figura unidade-1-figura" aria-labelledby="figura-9-unidade-1-titulo" aria-describedby="figura-9-unidade-1-subtitulo">
-                        <p id="figura-9-unidade-1-titulo" class="conteudo-figura-titulo">Figura 9 – Atendimento individual com aplicação tópica</p>
+                    <figure class="conteudo-figura unidade-1-figura" aria-labelledby="figura-2-unidade-1-titulo" aria-describedby="figura-2-unidade-1-subtitulo">
+                        <p id="figura-2-unidade-1-titulo" class="conteudo-figura-titulo">Figura 2 – Atendimento individual com aplicação tópica</p>
                         <img loading="lazy" decoding="async" src="./assets/images/unidades/unidade-01/figura-02-unidade-01.webp" width="2896" height="2039" alt="Profissional aplica com uma espátula material de aspecto argiloso sobre as costas de uma pessoa deitada.">
-                        <figcaption id="figura-9-unidade-1-subtitulo" class="conteudo-figura-subtitulo">Profissional aplica material de aspecto argiloso sobre as costas de uma pessoa deitada.</figcaption>
+                        <figcaption id="figura-2-unidade-1-subtitulo" class="conteudo-figura-subtitulo">Fonte: Imagem Paulo R S Rocha</figcaption>
                     </figure>
                 </article>
 
@@ -62,10 +63,10 @@ export const unitOne = {
                         <p>Durante a leitura, observe como o diálogo entre profissionais, comunidade e saberes populares fortalece os vínculos, incentiva o autocuidado e contribui para uma atenção mais humanizada. Reflita também sobre o papel dos ACS e ACE na orientação da população, na valorização das práticas culturais locais e na construção de estratégias de promoção da saúde que respeitem as necessidades de cada território.</p>
                     </div>
 
-                    <figure class="conteudo-figura unidade-1-figura" aria-labelledby="figura-10-unidade-1-titulo" aria-describedby="figura-10-unidade-1-subtitulo">
-                        <p id="figura-10-unidade-1-titulo" class="conteudo-figura-titulo">Figura 10 – Encontro entre equipe de saúde e comunidade</p>
+                    <figure class="conteudo-figura unidade-1-figura" aria-labelledby="figura-3-unidade-1-titulo" aria-describedby="figura-3-unidade-1-subtitulo">
+                        <p id="figura-3-unidade-1-titulo" class="conteudo-figura-titulo">Figura 3 – Encontro entre equipe de saúde e comunidade</p>
                         <img loading="lazy" decoding="async" src="./assets/images/unidades/unidade-01/figura-03-unidade-01.webp" width="1672" height="941" alt="Profissionais da saúde e integrantes da comunidade conversam em roda ao redor de uma mesa com plantas e materiais de cuidado.">
-                        <figcaption id="figura-10-unidade-1-subtitulo" class="conteudo-figura-subtitulo">Profissionais da saúde e integrantes da comunidade dialogam em roda.</figcaption>
+                        <figcaption id="figura-3-unidade-1-subtitulo" class="conteudo-figura-subtitulo">Imagem gerada por IA - ChatGPT 6.1 Terra</figcaption>
                     </figure>
                 </article>
 
@@ -606,30 +607,30 @@ export const unitOne = {
                 <div class="pics-policy-slider__viewport pics-directives-slider__viewport">
                     <article class="pics-directives-slide" id="diretrizes-painel-1" role="tabpanel" data-content-slide aria-labelledby="diretrizes-grupo-1">
                         <h3 class="sr-only" id="diretrizes-grupo-1">Diretrizes 1 a 3</h3>
-                        <section class="pics-directive"><span>01</span><h3>Segurança</h3><ul><li>As práticas ofertadas no SUS devem seguir protocolos clínicos, métodos seguros e ambientes adequados.</li><li>É necessário avaliar riscos e monitorar efeitos.</li></ul></section>
-                        <section class="pics-directive"><span>02</span><h3>Eficácia</h3><ul><li>Incentivo à produção de pesquisas científicas que comprovem a efetividade das práticas.</li><li>Reconhecimento de evidências da biomedicina, dos saberes tradicionais e das experiências vivenciadas.</li></ul></section>
-                        <section class="pics-directive"><span>03</span><h3>Acesso</h3><ul><li>Oferta universal e gratuita, conforme a capacidade de cada município.</li><li>Prioridade para a Atenção Primária em Saúde, porta de entrada do SUS.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>01</span>${slideIllustration('shield')}</div><h3>Segurança</h3><ul><li>As práticas ofertadas no SUS devem seguir protocolos clínicos, métodos seguros e ambientes adequados.</li><li>É necessário avaliar riscos e monitorar efeitos.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>02</span>${slideIllustration('evidence')}</div><h3>Eficácia</h3><ul><li>Incentivo à produção de pesquisas científicas que comprovem a efetividade das práticas.</li><li>Reconhecimento de evidências da biomedicina, dos saberes tradicionais e das experiências vivenciadas.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>03</span>${slideIllustration('access')}</div><h3>Acesso</h3><ul><li>Oferta universal e gratuita, conforme a capacidade de cada município.</li><li>Prioridade para a Atenção Primária em Saúde, porta de entrada do SUS.</li></ul></section>
                     </article>
 
                     <article class="pics-directives-slide" id="diretrizes-painel-2" role="tabpanel" data-content-slide aria-labelledby="diretrizes-grupo-2">
                         <h3 class="sr-only" id="diretrizes-grupo-2">Diretrizes 4 a 6</h3>
-                        <section class="pics-directive"><span>04</span><h3>Qualificação profissional</h3><ul><li>Capacitação contínua por meio de cursos, especializações e formação em serviço.</li><li>Atuação de profissionais habilitados para garantir segurança.</li></ul></section>
-                        <section class="pics-directive"><span>05</span><h3>Integralidade do cuidado</h3><ul><li>Articulação das práticas com outros serviços e níveis de atenção.</li><li>Cuidado mais amplo e centrado na pessoa.</li></ul></section>
-                        <section class="pics-directive"><span>06</span><h3>Desenvolvimento multiprofissional</h3><ul><li>Desenvolvimento da política por equipes multiprofissionais.</li><li>Atuação em consonância com os princípios do SUS.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>04</span>${slideIllustration('training')}</div><h3>Qualificação profissional</h3><ul><li>Capacitação contínua por meio de cursos, especializações e formação em serviço.</li><li>Atuação de profissionais habilitados para garantir segurança.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>05</span>${slideIllustration('wholePerson')}</div><h3>Integralidade do cuidado</h3><ul><li>Articulação das práticas com outros serviços e níveis de atenção.</li><li>Cuidado mais amplo e centrado na pessoa.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>06</span>${slideIllustration('team')}</div><h3>Desenvolvimento multiprofissional</h3><ul><li>Desenvolvimento da política por equipes multiprofissionais.</li><li>Atuação em consonância com os princípios do SUS.</li></ul></section>
                     </article>
 
                     <article class="pics-directives-slide" id="diretrizes-painel-3" role="tabpanel" data-content-slide aria-labelledby="diretrizes-grupo-3">
                         <h3 class="sr-only" id="diretrizes-grupo-3">Diretrizes 7 a 9</h3>
-                        <section class="pics-directive"><span>07</span><h3>Implementação e fortalecimento</h3><ul><li>Implantar ações e fortalecer iniciativas existentes.</li><li>Buscar mecanismos de financiamento.</li></ul></section>
-                        <section class="pics-directive"><span>08</span><h3>Informação e divulgação</h3><ul><li>Informar profissionais, gestores e usuários sobre as PICS.</li><li>Usar metodologias participativas e valorizar o saber popular.</li></ul></section>
-                        <section class="pics-directive"><span>09</span><h3>Ações intersetoriais</h3><ul><li>Estimular a colaboração com outros setores.</li><li>Favorecer o desenvolvimento integral das ações.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>07</span>${slideIllustration('growth')}</div><h3>Implementação e fortalecimento</h3><ul><li>Implantar ações e fortalecer iniciativas existentes.</li><li>Buscar mecanismos de financiamento.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>08</span>${slideIllustration('broadcast')}</div><h3>Informação e divulgação</h3><ul><li>Informar profissionais, gestores e usuários sobre as PICS.</li><li>Usar metodologias participativas e valorizar o saber popular.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>09</span>${slideIllustration('partnership')}</div><h3>Ações intersetoriais</h3><ul><li>Estimular a colaboração com outros setores.</li><li>Favorecer o desenvolvimento integral das ações.</li></ul></section>
                     </article>
 
                     <article class="pics-directives-slide" id="diretrizes-painel-4" role="tabpanel" data-content-slide aria-labelledby="diretrizes-grupo-4">
                         <h3 class="sr-only" id="diretrizes-grupo-4">Diretrizes 10 a 12</h3>
-                        <section class="pics-directive"><span>10</span><h3>Participação social</h3><ul><li>Fortalecer a participação da sociedade.</li><li>Incluir a população nas decisões e ações relacionadas às PICS.</li></ul></section>
-                        <section class="pics-directive"><span>11</span><h3>Acesso a insumos</h3><ul><li>Garantir medicamentos fitoterápicos, homeopáticos e outros insumos estratégicos.</li><li>Assegurar qualidade e segurança.</li></ul></section>
-                        <section class="pics-directive"><span>12</span><h3>Acompanhamento e avaliação</h3><ul><li>Desenvolver ações de acompanhamento e avaliação.</li><li>Produzir informações que instrumentalizem a gestão.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>10</span>${slideIllustration('dialogue')}</div><h3>Participação social</h3><ul><li>Fortalecer a participação da sociedade.</li><li>Incluir a população nas decisões e ações relacionadas às PICS.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>11</span>${slideIllustration('supplies')}</div><h3>Acesso a insumos</h3><ul><li>Garantir medicamentos fitoterápicos, homeopáticos e outros insumos estratégicos.</li><li>Assegurar qualidade e segurança.</li></ul></section>
+                        <section class="pics-directive"><div class="pics-directive__heading"><span>12</span>${slideIllustration('evaluation')}</div><h3>Acompanhamento e avaliação</h3><ul><li>Desenvolver ações de acompanhamento e avaliação.</li><li>Produzir informações que instrumentalizem a gestão.</li></ul></section>
                     </article>
                 </div>
 
@@ -683,27 +684,27 @@ export const unitOne = {
 
                 <div class="pics-policy-slider__viewport">
                     <article class="pics-policy-slide" id="politica-painel-1" role="tabpanel" data-content-slide aria-labelledby="politica-slide-1">
-                        <span class="pics-policy-slide__number">01</span>
+                        <div class="pics-policy-slide__visual">${slideIllustration('clinic')}<span class="pics-policy-slide__number">01</span></div>
                         <div><p class="pics-policy-slide__type">Atenção Básica</p><h3 id="politica-slide-1">Política Nacional de Atenção Básica</h3>
                         <ul><li>A maioria das práticas é ofertada na Estratégia Saúde da Família.</li><li>Fortalece ações de promoção, prevenção e cuidado longitudinal.</li></ul></div>
                     </article>
                     <article class="pics-policy-slide" id="politica-painel-2" role="tabpanel" data-content-slide aria-labelledby="politica-slide-2">
-                        <span class="pics-policy-slide__number">02</span>
+                        <div class="pics-policy-slide__visual">${slideIllustration('wellbeing')}<span class="pics-policy-slide__number">02</span></div>
                         <div><p class="pics-policy-slide__type">Promoção da saúde</p><h3 id="politica-slide-2">Política Nacional de Promoção da Saúde (PNPS)</h3>
                         <ul><li>Reconhece as PICS como ferramentas para o autocuidado, a atividade física e a saúde mental.</li><li>Favorece estilos de vida saudáveis no cotidiano dos territórios.</li></ul></div>
                     </article>
                     <article class="pics-policy-slide" id="politica-painel-3" role="tabpanel" data-content-slide aria-labelledby="politica-slide-3">
-                        <span class="pics-policy-slide__number">03</span>
+                        <div class="pics-policy-slide__visual">${slideIllustration('welcome')}<span class="pics-policy-slide__number">03</span></div>
                         <div><p class="pics-policy-slide__type">Humanização</p><h3 id="politica-slide-3">Política Nacional de Humanização (PNH)</h3>
                         <ul><li>Contribui para acolhimento, vínculo, escuta qualificada e valorização da subjetividade.</li><li>Estimula relações mais horizontais entre profissionais e usuários.</li></ul></div>
                     </article>
                     <article class="pics-policy-slide" id="politica-painel-4" role="tabpanel" data-content-slide aria-labelledby="politica-slide-4">
-                        <span class="pics-policy-slide__number">04</span>
+                        <div class="pics-policy-slide__visual">${slideIllustration('mentalHealth')}<span class="pics-policy-slide__number">04</span></div>
                         <div><p class="pics-policy-slide__type">Saúde mental</p><h3 id="politica-slide-4">Política de Saúde Mental</h3>
                         <ul><li>As PICS são utilizadas nos Centros de Atenção Psicossocial (CAPS).</li><li>Podem auxiliar no manejo da ansiedade, depressão, sofrimento emocional e dependência química.</li></ul></div>
                     </article>
                     <article class="pics-policy-slide" id="politica-painel-5" role="tabpanel" data-content-slide aria-labelledby="politica-slide-5">
-                        <span class="pics-policy-slide__number">05</span>
+                        <div class="pics-policy-slide__visual">${slideIllustration('community')}<span class="pics-policy-slide__number">05</span></div>
                         <div><p class="pics-policy-slide__type">Território e cultura</p><h3 id="politica-slide-5">Equidade e populações tradicionais</h3>
                         <ul><li>Reconhece saberes indígenas, afro-brasileiros e comunitários.</li><li>Valoriza práticas ancestrais e terapias culturais.</li><li>Fortalece o cuidado territorial e comunitário.</li></ul></div>
                     </article>

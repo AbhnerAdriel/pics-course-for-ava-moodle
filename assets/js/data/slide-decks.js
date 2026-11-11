@@ -1,4 +1,5 @@
 // Usado pelos botões de download e pelo exportador dos PDFs.
+// pages conta os slides de conteúdo; cada PDF tem uma capa adicional.
 export const slideDecks = {
     directives: {
         title: 'Principais diretrizes da Portaria PNPIC',

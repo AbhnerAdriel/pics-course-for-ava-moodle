@@ -31,7 +31,7 @@ export function bindPageInteractions(root = document) {
         ripple.className = 'efeito-ripple';
         ripple.style.left = `${event.clientX - rect.left}px`;
         ripple.style.top = `${event.clientY - rect.top}px`;
-        button.style.position ||= 'relative';
+        if (getComputedStyle(button).position === 'static') button.style.position = 'relative';
         button.style.overflow ||= 'hidden';
         button.append(ripple);
         ripple.addEventListener('animationend', () => ripple.remove(), {once: true});

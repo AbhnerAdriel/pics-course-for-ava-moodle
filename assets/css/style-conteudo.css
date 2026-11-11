@@ -230,13 +230,16 @@ button:focus-visible,
     width: 100%;
     height: 400px;
 
-    background-image: url("./../images/unidades/unidade-01.webp");
     background-size: cover;
     background-position: bottom center;
     background-repeat: no-repeat;
 
     border-bottom-right-radius: var(--border-radius-banner-conteudo);
     border-bottom-left-radius: var(--border-radius-banner-conteudo);
+}
+
+[data-unit="conclusao"] #banner-conteudo {
+    background-position: center;
 }
 
 #banner-conteudo .dark-overlay {
@@ -5255,9 +5258,17 @@ button:focus-visible,
 
 .pics-directive:last-of-type { padding-right: 0; }
 
-.pics-directive > span {
+.pics-directive__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pics-directive__heading > span {
     display: block;
-    margin-bottom: 30px;
+    margin: 0;
     color: var(--pics-ochre);
     font-family: var(--fonte-auxiliar);
     font-size: 14px;
@@ -5409,7 +5420,7 @@ button:focus-visible,
     }
     .pics-directive:first-of-type { padding-top: 0; border-top: 0; }
     .pics-directive:last-of-type { padding-bottom: 0; }
-    .pics-directive > span { margin-bottom: 12px; }
+    .pics-directive__heading { margin-bottom: 12px; }
     .pics-directive h3 { min-height: 0; }
 
     .pics-resource-hub__header { grid-template-columns: 1fr; }
@@ -5531,7 +5542,7 @@ button:focus-visible,
     }
 }
 
-/* A Figura 8 segue o mesmo padrão editorial das Figuras 9 e 10. */
+/* A Figura 1 segue o mesmo padrão editorial das Figuras 2 e 3. */
 [data-unit="unidade-1"] #pagina-conteudo.pagina-o-que-sao-as-pics
     .conteudo-texto-imagem-flex-imagem.unidade-1-figura {
     min-height: 0;

@@ -10,6 +10,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {slideDecks, slidePdfUrl} from '../assets/js/data/slide-decks.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const coverStyles = await readFile(new URL('./slide-pdf.css', import.meta.url), 'utf8');
 const candidates = [process.env.BROWSER_BIN,
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -113,9 +114,35 @@ try {
             };
             const pages = [];
             const sizes = [];
+            const viewport = slider.querySelector('.pics-policy-slider__viewport');
+            const firstBounds = viewport.getBoundingClientRect();
+            const coverSize = {width: Math.ceil(firstBounds.width),
+                height: Math.max(Math.ceil(firstBounds.height), Math.ceil(firstBounds.width * 9 / 16))};
+            const cover = document.createElement('section');
+            cover.className = 'pdf-page pdf-cover';
+            cover.style.cssText = 'width:' + coverSize.width + 'px!important;height:' + coverSize.height + 'px!important;margin:0!important;page:slide0';
+            const background = getComputedStyle(viewport).backgroundImage !== 'none' ? viewport : slides[0];
+            const appearance = getComputedStyle(background);
+            for (const property of ['background-image', 'background-size', 'background-position', 'background-repeat']) {
+                cover.style.setProperty(property, appearance.getPropertyValue(property));
+            }
+            const unit = document.createElement('header');
+            unit.className = 'pdf-cover__unit';
+            unit.textContent = document.querySelector('#banner-conteudo-titulo-unidade').textContent.trim();
+            const body = document.createElement('div');
+            body.className = 'pdf-cover__body';
+            const title = document.createElement('h1');
+            title.className = 'pdf-cover__title';
+            title.textContent = ${JSON.stringify(deck.title)};
+            body.append(title);
+            const footer = document.createElement('footer');
+            footer.className = 'pdf-cover__footer';
+            footer.textContent = 'Práticas Integrativas e Complementares em Saúde · PICS';
+            cover.append(unit, body, footer);
+            pages.push(cover);
+            sizes.push(coverSize);
             for (let index = 0; index < slides.length; index++) {
                 slider.querySelector('[data-slide-to="' + index + '"]').click();
-                const viewport = slider.querySelector('.pics-policy-slider__viewport');
                 const slide = slides[index];
                 await Promise.all([...slide.querySelectorAll('img')].map(async img => {
                     img.loading = 'eager';
@@ -131,7 +158,7 @@ try {
                 const height = Math.ceil(bounds.height);
                 const page = slider.cloneNode(false);
                 page.classList.add('pdf-page');
-                page.style.cssText = 'width:' + width + 'px!important;height:' + height + 'px!important;margin:0!important;padding:0!important;border:0!important;page:slide' + index;
+                page.style.cssText = 'width:' + width + 'px!important;height:' + height + 'px!important;margin:0!important;padding:0!important;border:0!important;page:slide' + (index + 1);
                 page.append(clone);
                 pages.push(page);
                 sizes.push({width, height});
@@ -149,10 +176,19 @@ try {
                 '#pagina-conteudo::before,#pagina-conteudo::after{display:none!important}' +
                 '.pdf-page{break-inside:avoid;break-after:page;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}' +
                 '.pdf-page:last-child{break-after:auto}' +
-                sizes.map((size,index) => '@page slide' + index + '{size:' + size.width + 'px ' + size.height + 'px;margin:0}').join('');
+                sizes.map((size,index) => '@page slide' + index + '{size:' + size.width + 'px ' + size.height + 'px;margin:0}').join('') +
+                ${JSON.stringify(coverStyles)};
             document.head.append(style);
             window.scrollTo({top:0,left:0,behavior:'instant'});
             await document.fonts.ready;
+            const coverBounds = cover.getBoundingClientRect();
+            for (const element of [unit, body, title, footer]) {
+                const bounds = element.getBoundingClientRect();
+                if (bounds.left < coverBounds.left || bounds.right > coverBounds.right ||
+                    bounds.top < coverBounds.top || bounds.bottom > coverBounds.bottom) {
+                    throw new Error('Conteúdo da capa ultrapassa a página');
+                }
+            }
             return sizes;
         })()`);
         const {data} = await cdp('Page.printToPDF', {printBackground: true, displayHeaderFooter: false,
@@ -167,9 +203,20 @@ try {
             const screenshot = await cdp('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true,
                 clip: {x: 0, y: 0, width: layout[0].width, height: bounds.height, scale: 1}});
             await writeFile(path.join(previewDirectory, deck.file.replace('.pdf', '.png')), Buffer.from(screenshot.data, 'base64'));
+            const coverScreenshot = await cdp('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true,
+                clip: {x: 0, y: 0, width: layout[0].width, height: layout[0].height, scale: 1}});
+            await writeFile(path.join(previewDirectory, deck.file.replace('.pdf', '-cover.png')), Buffer.from(coverScreenshot.data, 'base64'));
+            const pageRegions = await evaluate(`Array.from(document.querySelectorAll('.pdf-page')).slice(1).map(page => {
+                const bounds = page.getBoundingClientRect();
+                return {x: bounds.x + scrollX, y: bounds.y + scrollY, width: bounds.width, height: bounds.height, scale: 1};
+            })`);
+            for (const [index, clip] of pageRegions.entries()) {
+                const screenshot = await cdp('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip});
+                await writeFile(path.join(previewDirectory, deck.file.replace('.pdf', `-slide-${index + 1}.png`)), Buffer.from(screenshot.data, 'base64'));
+            }
         }
         const actualPages = [...pdf.toString('latin1').matchAll(/\/Type\s*\/Page\b/g)].length;
-        if (actualPages !== deck.pages) throw new Error(`${deck.file}: ${actualPages} páginas; esperado: ${deck.pages}`);
+        if (actualPages !== deck.pages + 1) throw new Error(`${deck.file}: ${actualPages} páginas; esperado: ${deck.pages + 1} (capa e slides)`);
         const destination = path.join(root, slidePdfUrl(deck));
         await mkdir(path.dirname(destination), {recursive: true});
         await writeFile(destination, pdf);

@@ -50,11 +50,13 @@ export function renderUnit({course, unit, page}) {
     const safePage = Math.min(Math.max(1, page), unit.pages.length);
     const pageData = unit.pages[safePage - 1];
     const percent = Math.round((safePage / unit.pages.length) * 100);
+    const bannerImage = course.units.find(item => item.slug === unit.slug)?.image;
+    const bannerStyle = bannerImage ? ` style="background-image: url('${bannerImage}')"` : '';
     // O flipbook mantém sua composição e seus estilos próprios, inclusive a abertura.
     const contentDesign = /<pics-flipbook\b/i.test(pageData.html) ? '' : ' data-content-design="editorial"';
     return `<div class="route-view" data-view="unit" data-unit="${unit.slug}" data-page="${safePage}">
         ${navigationShell({mode: 'unit', course, unit, currentPage: safePage})}
-        <header id="banner-conteudo" aria-labelledby="banner-conteudo-titulo">
+        <header id="banner-conteudo" aria-labelledby="banner-conteudo-titulo"${bannerStyle}>
             <div class="dark-overlay" aria-hidden="true"></div>
             <div class="voltar-modulo-wrapper"><a class="voltar-modulo-link" href="#/" aria-label="Voltar para a página do módulo">← <span>Voltar ao módulo</span></a></div>
             <div id="banner-conteudo-box-textual">

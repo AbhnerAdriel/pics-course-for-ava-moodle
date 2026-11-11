@@ -4,6 +4,7 @@ import {unitOne} from './units/unidade-1.js';
 import {unitTwo} from './units/unidade-2.js';
 import {unitThree} from './units/unidade-3.js';
 import {unitFour} from './units/unidade-4.js';
+import {conclusionUnit} from './units/conclusao.js';
 
 export const course = Object.freeze({
     id: 'pics-modulo-01',
@@ -49,7 +50,7 @@ export const course = Object.freeze({
         {
             slug: 'conclusao', category: 'Conclusão', title: 'Autoavaliação e Avaliação do módulo',
             description: 'Revise os aprendizados e realize a avaliação final do módulo.',
-            image: './assets/images/unidades/conclusao.webp', available: false,
+            image: './assets/images/unidades/conclusao.webp', available: true,
         },
     ],
 });
@@ -61,4 +62,5 @@ export const unitsBySlug = new Map([
     [unitTwo.slug, unitTwo],
     [unitThree.slug, unitThree],
     [unitFour.slug, unitFour],
+    [conclusionUnit.slug, conclusionUnit],
 ]);

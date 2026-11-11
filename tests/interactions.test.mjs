@@ -3,6 +3,44 @@ import assert from 'node:assert/strict';
 
 import {bindPageInteractions} from '../assets/js/components/interactions.js';
 
+test('o efeito de clique preserva o posicionamento dos botões de zoom e dos demais controles posicionados por CSS', () => {
+    const saved = Object.fromEntries(['window', 'document', 'getComputedStyle'].map(key => [key, globalThis[key]]));
+    globalThis.window = {};
+    globalThis.document = {createElement: () => ({style: {}, addEventListener() {}})};
+    let cleanup;
+    try {
+        for (const position of ['absolute', 'fixed', 'relative', 'static']) {
+            let onClick;
+            const ripples = [];
+            const button = {
+                style: {},
+                getBoundingClientRect: () => ({left: 10, top: 20}),
+                append: ripple => ripples.push(ripple),
+            };
+            globalThis.getComputedStyle = () => ({position});
+            const root = {
+                querySelectorAll: () => [],
+                addEventListener(type, handler) { if (type === 'click') onClick = handler; },
+                removeEventListener() {},
+            };
+            const target = {closest: selector => selector.startsWith('button,') ? button : null};
+            cleanup = bindPageInteractions(root);
+            onClick({target, clientX: 15, clientY: 25});
+            onClick({target, clientX: 15, clientY: 25});
+            assert.equal(button.style.position, position === 'static' ? 'relative' : undefined,
+                `Cliques não devem substituir o posicionamento ${position} definido no CSS`);
+            assert.equal(ripples.length, 2, 'O efeito visual continua disponível a cada clique');
+            cleanup();
+            cleanup = null;
+        }
+    } finally {
+        cleanup?.();
+        for (const [key, value] of Object.entries(saved)) {
+            if (value === undefined) delete globalThis[key]; else globalThis[key] = value;
+        }
+    }
+});
+
 test('mantém a coluna de leitura visível enquanto as animações dos blocos menores aguardam o observador', () => {
     const element = className => {
         const classes = new Set([className]);

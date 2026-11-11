@@ -13,20 +13,35 @@ test('renderiza a página principal sem indicadores de progresso', () => {
     assert.doesNotMatch(html, /\.\/unidade\/introducao\/conteudo\.html/);
 });
 
-test('abre cards disponíveis em nova aba e preserva as demais unidades em preparação', () => {
+test('abre todos os cards publicados em nova aba, incluindo a Conclusão', () => {
     const html = renderHome({course});
     const availableCardLinks = html.match(/class="unidade-card-link"/g) || [];
-    const preparingCard = html.match(/<article class="unidade-card"[^>]*aria-labelledby="unit-conclusao-title">[\s\S]*?<\/article>/)?.[0] || '';
+    const conclusionCard = html.match(/<article class="unidade-card unidade-card--disponivel"[^>]*aria-labelledby="unit-conclusao-title">[\s\S]*?<\/article>/)?.[0] || '';
 
-    assert.equal(availableCardLinks.length, 6);
+    assert.equal(availableCardLinks.length, 7);
     assert.match(html, /class="unidade-card-link" href="#\/unidade\/introducao\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
     assert.match(html, /aria-label="Acessar Apresentação em nova aba"/);
     assert.match(html, /class="unidade-card-link" href="#\/unidade\/unidade-1\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
     assert.match(html, /aria-label="Acessar Introdução às PICS no SUS: princípios e bases legais em nova aba"/);
-    assert.match(preparingCard, /Conteúdo em preparação/);
-    assert.match(preparingCard, /aria-disabled="true"/);
-    assert.match(preparingCard, /Em breve/);
-    assert.doesNotMatch(preparingCard, /<a\b|target="_blank"/);
+    assert.match(conclusionCard, /href="#\/unidade\/conclusao\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
+    assert.doesNotMatch(conclusionCard, /Conteúdo em preparação|aria-disabled="true"|Em breve/);
+});
+
+test('todas as páginas usam no banner a mesma imagem do card da unidade na home', () => {
+    const home = renderHome({course});
+    const cards = [...home.matchAll(/<article\b[^>]*aria-labelledby="unit-([^"]+)-title">([\s\S]*?)<\/article>/g)];
+    assert.equal(cards.length, course.units.length);
+    for (const [, slug, card] of cards) {
+        const image = card.match(/<img\b[^>]*src="([^"]+)"/)[1];
+        assert.ok(existsSync(new URL(`../${image}`, import.meta.url)), `${slug}: imagem existente`);
+        const unit = unitsBySlug.get(slug);
+        for (let page = 1; page <= unit.pages.length; page++) {
+            const html = renderUnit({course, unit, page});
+            const banner = html.match(/<header id="banner-conteudo"[^>]*>/)[0];
+            const background = banner.match(/background-image:\s*url\('([^']+)'\)/)?.[1];
+            assert.equal(background, image, `${slug}, página ${page}: banner igual ao card`);
+        }
+    }
 });
 
 test('renderiza unidade e página de conteúdo', () => {
@@ -84,9 +99,12 @@ test('renderiza a primeira página da Unidade 1 com o texto e as três figuras i
     assert.match(html, /figura-01-unidade-01\.webp/);
     assert.match(html, /figura-02-unidade-01\.webp/);
     assert.match(html, /figura-03-unidade-01\.webp/);
-    assert.match(html, /Figura 8 – Momento coletivo de relaxamento/);
-    assert.match(html, /Figura 9 – Atendimento individual com aplicação tópica/);
-    assert.match(html, /Figura 10 – Encontro entre equipe de saúde e comunidade/);
+    assert.match(html, /Figura 1 – Momento coletivo de relaxamento/);
+    assert.match(html, /Fonte: Imagem Paulo R S Rocha/);
+    assert.match(html, /Figura 2 – Atendimento individual com aplicação tópica/);
+    assert.match(html, /id="figura-2-unidade-1-subtitulo"[^>]*>Fonte: Imagem Paulo R S Rocha/);
+    assert.match(html, /Figura 3 – Encontro entre equipe de saúde e comunidade/);
+    assert.match(html, /id="figura-3-unidade-1-subtitulo"[^>]*>Imagem gerada por IA - ChatGPT 6\.1 Terra/);
     assert.match(html, /class="pics-reading-route"/);
     assert.match(html, /icones-de-conteudo\/saiba-mais-icon\.png/);
     assert.equal((html.match(/class="pics-story__chapter/g) || []).length, 2);

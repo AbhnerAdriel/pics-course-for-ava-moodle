@@ -108,6 +108,12 @@ Para conferir imagens dos slides, botões em 1440px e 390px e o download pelo na
 
 ## Limites das variações
 
+Os três conjuntos de slides das Unidades 1 e 2 usam ilustrações vetoriais de apoio
+em `assets/js/components/slide-illustrations.js`. Cada desenho corresponde ao tema
+do texto ao lado e usa a paleta do curso. As ilustrações não substituem o texto,
+ficam ocultas dos leitores de tela e acompanham a exportação em PDF. Em telas
+pequenas, ocupam uma área menor para preservar a largura da leitura.
+
 - Manter fundos brancos e claros; usar cores sólidas principalmente nas pequenas etiquetas.
 - Usar linhas finas, formas de baixa opacidade e espaço em branco; evitar sombras fortes e cartões sobre cartões.
 - Alternar a posição das imagens conforme o assunto, preservando proporção, legenda e fonte.

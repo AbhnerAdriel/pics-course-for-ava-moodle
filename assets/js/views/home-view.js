@@ -77,7 +77,7 @@ export function renderHome({course}) {
                     <span class="biblioteca-convite__nota">Abre em uma nova aba</span>
                 </div>
                 <div class="biblioteca-convite__imagem" aria-hidden="true">
-                    <img src="./assets/images/unidades/introducao.webp" alt="" loading="lazy" decoding="async">
+                    <img src="./assets/images/banner_biblioteca_digital.png" width="2592" height="607" alt="" loading="lazy" decoding="async">
                     <span class="biblioteca-convite__selo">${libraryIcon('book')}Conhecimento sempre à mão</span>
                 </div>
             </section>

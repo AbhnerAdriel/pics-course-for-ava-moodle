@@ -9,6 +9,7 @@ const required = [
     'assets/css/biblioteca.css', 'assets/js/data/library.js', 'assets/js/views/library-view.js',
     'assets/js/components/library-icons.js',
     'assets/js/data/units/introducao.js', 'assets/js/data/units/boas-vindas.js', 'assets/js/data/units/unidade-1.js',
+    'assets/js/data/units/conclusao.js',
     'assets/js/data/units/unidade-2.js', 'assets/css/unidade-2.css', 'assets/js/components/unit-two-tools.js',
     'assets/js/data/units/unidade-3.js', 'assets/js/data/units/unidade-3-content.js',
     'assets/js/data/units/unidade-3-interactions.js', 'assets/css/unidade-3.css', 'assets/js/components/unit-three-tools.js',

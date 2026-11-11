@@ -48,11 +48,18 @@ test('preserva o texto da fonte mantido após a remoção da avaliação e a sub
         'Página 2 - Ravi e as práticas corporais da MTC',
         'Página 3 - Conceição e a roda de TCI',
     ]);
+    // As legendas foram movidas para cima das figuras e numeradas a pedido do usuário.
+    const updatedCaptions = new Map([
+        ['Figura - Prática do Tai Chi Chuan: movimentos lentos e contínuos associados à respiração, ao equilíbrio e à atenção corporal.',
+            'Figura 7 - Prática do Tai Chi Chuan: movimentos lentos e contínuos associados à respiração, ao equilíbrio e à atenção corporal.'],
+        ['Figura - Prática coletiva de Qi Gong na Atenção Primária: movimentos, respiração, atenção corporal e fortalecimento dos vínculos comunitários.',
+            'Figura 8 - Prática coletiva de Qi Gong na Atenção Primária: movimentos, respiração, atenção corporal e fortalecimento dos vínculos comunitários.'],
+    ]);
     // As três mensagens finais da HQ permanecem no aviso abaixo do flipbook.
     for (const sourceText of [...originalText.visibleText, ...originalText.dynamicText, ...originalText.storyText.slice(-3)]) {
         if (removedText.has(sourceText)) continue;
         // Os downloads podem receber metadados entre os rótulos da fonte.
-        for (const segment of sourceText.split(/(?=⬇ )/).map(text => text.trim()).filter(Boolean)) {
+        for (const segment of (updatedCaptions.get(sourceText) || sourceText).split(/(?=⬇ )/).map(text => text.trim()).filter(Boolean)) {
             assert.ok(content.includes(segment), `Texto original ausente ou modificado: ${segment}`);
         }
     }

@@ -264,6 +264,16 @@
     object-fit: contain;
     border-radius: 3px 28px 3px 28px;
 }
+.u2-figure__media { position: relative; min-width: 0; }
+.u2-figure__media > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: var(--unit-radius, 3px 28px 3px 28px);
+}
+.u2-figure__media .u2-zoom { bottom: 12px; }
 .u2-figure figcaption { margin-top: 14px; padding: 0 56px 0 0; color: #586b60; font-size: 14px; line-height: 1.6; }
 .u2-zoom {
     position: absolute;
@@ -394,7 +404,7 @@
 .u2-plant-safety__lead { display: flex; align-items: center; gap: 14px; min-height: 48px; margin-bottom: 16px; }
 .u2-plant-safety__lead > img { width: 44px; height: 44px; object-fit: contain; }
 .u2-plant-safety__step { margin: 0; color: #536c5e; font: 700 13px/1.5 var(--fonte-auxiliar); letter-spacing: 0.04em; }
-.u2-plant-safety__slide > h4 { margin: 0 0 26px; color: var(--pics-deep); font: 800 clamp(25px, 3vw, 36px)/1.2 var(--fonte-auxiliar); }
+.u2-plant-safety__main > h4 { margin: 0 0 26px; color: var(--pics-deep); font: 800 clamp(25px, 3vw, 36px)/1.2 var(--fonte-auxiliar); }
 .u2-plant-safety__copy { max-width: 62ch; font-size: clamp(18px, 1.8vw, 20px); line-height: 1.7; }
 .u2-plant-safety__copy p { margin: 0; }
 .u2-plant-safety__copy p + p, .u2-plant-safety__copy section + section { margin-top: 22px; }

@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "export:slides": "node scripts/export-slide-pdfs.mjs",
+    "export:library": "node scripts/export-library-previews.mjs",
     "test": "node --test",
     "validate": "node scripts/validate.mjs",
     "check": "npm run validate && npm test"

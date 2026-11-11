@@ -153,8 +153,18 @@ export function bindUnitTwoTools(root = document) {
         image.loading = 'eager';
         const enlargedFigure = dialog.querySelector('figure');
         enlargedFigure.replaceChildren(image);
+        const title = figure.querySelector('.conteudo-figura-titulo');
+        if (title) {
+            const heading = title.cloneNode(true);
+            heading.removeAttribute('id');
+            enlargedFigure.prepend(heading);
+        }
         const caption = figure.querySelector('figcaption');
-        if (caption) enlargedFigure.append(caption.cloneNode(true));
+        if (caption) {
+            const credit = caption.cloneNode(true);
+            credit.removeAttribute('id');
+            enlargedFigure.append(credit);
+        }
         zoomTrigger = zoom;
         document.documentElement.classList.add('u2-zoom-open');
         dialog.showModal();
