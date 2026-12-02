@@ -1,13 +1,15 @@
-import {toHash, unitPath} from '../core/router.js';
+import {unitPath} from '../core/router.js';
+import {localHash, projectLinkAttributes} from '../core/project-links.js';
 
 export function navigationShell({mode, course, unit, currentPage = 1}) {
+    const currentProject = mode === 'unit' ? unit.slug : mode === 'library' ? 'biblioteca' : 'home';
     const items = mode === 'unit'
         ? unit.pages.map((page, index) => `
             <li><a class="menu-link${index + 1 === currentPage ? ' is-current' : ''}"
-                href="${toHash(unitPath(unit.slug, index + 1))}"
+                href="${localHash(unitPath(unit.slug, index + 1))}"
                 ${index + 1 === currentPage ? 'aria-current="page"' : ''}>${page.title}</a></li>`).join('')
         : course.units.map((item) => item.available
-            ? `<li><a class="menu-link" href="${toHash(unitPath(item.slug, 1))}">${item.title}</a></li>`
+            ? `<li><a class="menu-link" ${projectLinkAttributes(item.slug, {currentProject})}>${item.title}</a></li>`
             : `<li><span class="menu-link" aria-disabled="true">${item.title} — em breve</span></li>`).join('');
 
     const heading = mode === 'unit' ? unit.menuTitle : 'Unidades do Módulo';
@@ -27,14 +29,14 @@ export function navigationShell({mode, course, unit, currentPage = 1}) {
                 <button id="fechar-menu-navegacao" class="menu-navegacao-fechar" type="button" aria-label="Fechar menu de navegação">×</button>
             </div>
             <nav class="menu-navegacao-conteudo" aria-label="${heading}">
-                ${mode === 'unit' || mode === 'library' ? `<p><a class="menu-link" href="#/">← Voltar ao módulo</a></p>` : ''}
+                ${mode === 'unit' || mode === 'library' ? `<p><a class="menu-link" ${projectLinkAttributes('home', {currentProject})}>← Voltar ao módulo</a></p>` : ''}
                 <section class="menu-navegacao-grupo">
                     <h3>${heading}</h3>
                     <ul>${items}</ul>
                 </section>
-                ${mode === 'home' ? `<section class="menu-navegacao-grupo">
+                ${mode !== 'library' ? `<section class="menu-navegacao-grupo">
                     <h3>Recursos do módulo</h3>
-                    <ul><li><a class="menu-link" href="#/biblioteca">Biblioteca Digital do Módulo</a></li></ul>
+                    <ul><li><a class="menu-link" ${projectLinkAttributes('biblioteca', {currentProject})}>Biblioteca Digital do Módulo</a></li></ul>
                 </section>` : ''}
             </nav>
         </aside>`;
@@ -84,8 +86,8 @@ export function bindNavigationDrawer(root = document) {
     };
 
     const onNavigate = (event) => {
-        const link = event.target.closest('a[href^="#/"]');
-        if (link) closeDrawer({restoreFocus: false});
+        const link = event.target.closest('a[href]');
+        if (link && link.getAttribute('aria-disabled') !== 'true') closeDrawer({restoreFocus: false});
     };
 
     open.addEventListener('click', openDrawer);

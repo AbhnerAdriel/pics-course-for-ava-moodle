@@ -1,5 +1,5 @@
-import {libraryIcon} from '../../components/library-icons.js';
-import {slideIllustration} from '../../components/slide-illustrations.js';
+import {libraryIcon} from '../../assets/js/components/library-icons.js';
+import {slideIllustration} from '../../assets/js/components/slide-illustrations.js';
 
 export const conclusionUnit = {
     slug: 'conclusao',
@@ -29,7 +29,7 @@ export const conclusionUnit = {
                             <p>Reconheça seus avanços e identifique os temas que deseja retomar. Reflita sobre o que aprendeu e sobre como esses conhecimentos se conectam à sua atuação no território.</p>
                         </div>
                         <div class="module-assessment__actions">
-                            <a class="module-assessment__button" href="https://docenciaimpar.com.br/mod/quiz/view.php?id=12"
+                            <a class="module-assessment__button" href="#"
                                 data-config-link="selfAssessmentUrl" target="_blank" rel="noopener noreferrer"
                                 aria-describedby="autoavaliacao-nova-aba">Acessar autoavaliação ${libraryIcon('external')}</a>
                             <span class="module-assessment__note" id="autoavaliacao-nova-aba">Abre em uma nova aba.</span>
@@ -48,7 +48,7 @@ export const conclusionUnit = {
                             <p>Acesse a atividade de avaliação do módulo para concluir esta etapa do seu percurso. Reserve um momento para realizá-la com atenção.</p>
                         </div>
                         <div class="module-assessment__actions">
-                            <a class="module-assessment__button" href="https://docenciaimpar.com.br/mod/quiz/view.php?id=13"
+                            <a class="module-assessment__button" href="#"
                                 data-config-link="moduleAssessmentUrl" target="_blank" rel="noopener noreferrer"
                                 aria-describedby="avaliacao-modulo-nova-aba">Acessar avaliação do módulo ${libraryIcon('external')}</a>
                             <span class="module-assessment__note" id="avaliacao-modulo-nova-aba">Abre em uma nova aba.</span>

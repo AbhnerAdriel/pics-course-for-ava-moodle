@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {course, unitsBySlug} from '../assets/js/data/course.js';
+import {resolveProjectRoute} from '../assets/js/core/router.js';
+import {initializeFrameContext} from '../assets/js/core/frame-context.js';
 
 // Executa o controlador real com o navegador e os componentes de conteúdo isolados.
 const source = readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8')
-    .replace(/^import .+;\r?$/gm, '');
+    .replace(/^import .+;\r?$/gm, '')
+    .replace('export function startProject', 'function startProject');
 
-function environment() {
+function environment(slug = 'unidade-2') {
     const frames = new Map();
     const scrolls = [];
     const focused = [];
@@ -36,7 +39,7 @@ function environment() {
     const history = {scrollRestoration: 'auto'};
     const noopBinder = () => () => {};
     const context = {
-        document, window, history, course, unitsBySlug, console,
+        document, window, history, course, unitsBySlug, console, resolveProjectRoute, initializeFrameContext,
         requestAnimationFrame: callback => { const id = ++nextFrame; frames.set(id, callback); return id; },
         cancelAnimationFrame: id => frames.delete(id),
         HashRouter: class { constructor(callback) { navigate = callback; } start() {} },
@@ -47,10 +50,12 @@ function environment() {
         takeReadingDestination: () => { const target = destination; destination = null; return target; },
         ...Object.fromEntries([
             'enhanceUnitContent', 'bindNavigationDrawer', 'bindPageInteractions', 'bindConfiguredLinks',
-            'bindBackToTop', 'bindUnitTwoTools', 'bindUnitThreeTools', 'bindUnitFourTools',
+            'bindBackToTop', 'bindProjectLinks', 'bindUnitTwoTools',
         ].map(name => [name, noopBinder])),
     };
     vm.runInNewContext(source, context);
+    context.selectedUnit = unitsBySlug.get(slug);
+    vm.runInNewContext("startProject({id: selectedUnit.slug, unit: selectedUnit, renderView: renderUnit, bindTools: bindUnitTwoTools, takeDestination: takeReadingDestination})", context);
     return {
         window, history, scrolls, focused, classes,
         navigate: (slug, page) => navigate({name: 'unit', slug, page}),
@@ -67,7 +72,7 @@ function environment() {
 
 test('a primeira página de todas as unidades abre no topo e foca o banner sem deslocar a leitura', async () => {
     for (const unit of unitsBySlug.values()) {
-        const browser = environment();
+        const browser = environment(unit.slug);
         await browser.navigate(unit.slug, 1);
         browser.flushFrames();
         assert.equal(browser.history.scrollRestoration, 'manual');
@@ -80,7 +85,7 @@ test('a primeira página de todas as unidades abre no topo e foca o banner sem d
 });
 
 test('retornar à primeira página cancela o reposicionamento pendente da página anterior', async () => {
-    const browser = environment();
+    const browser = environment('unidade-3');
     await browser.navigate('unidade-3', 2);
     assert.equal(browser.window.scrollY, 480);
     const previousScrolls = browser.scrolls.length;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bindUnitFourTools, evaluateUnitFourMatches} from '../assets/js/components/unit-four-tools.js';
-import {unitFourMessages} from '../assets/js/data/units/unidade-4-interactions.js';
+import {bindUnitFourTools, evaluateUnitFourMatches} from '../projects/unidade-4/tools.js';
+import {unitFourMessages} from '../projects/unidade-4/interactions.js';
 
 class Element {
     constructor(kind = '', dataset = {}) {

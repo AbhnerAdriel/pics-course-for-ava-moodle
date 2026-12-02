@@ -1,4 +1,5 @@
-/* Unidade 2: mesma identidade da Unidade 1, com uma coluna confortável de leitura. */
+/* Componentes de leitura compartilhados pelas Unidades 2, 3 e 4.
+   As classes u2- preservam a marcação editorial existente. */
 [data-unit="unidade-2"] {
     --pics-deep: #0a5d43;
     --pics-leaf: #81ae2e;

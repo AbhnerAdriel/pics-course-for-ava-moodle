@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-import {unitOne} from '../assets/js/data/units/unidade-1.js';
+import {unitOne} from '../projects/unidade-1/content.js';
 
 const source = fs.readFileSync(
     new URL('../assets/horizontal-timeline/js/horizontal-timeline.js', import.meta.url),

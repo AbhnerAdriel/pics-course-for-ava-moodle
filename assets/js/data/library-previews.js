@@ -98,7 +98,7 @@ export const libraryPreviews = Object.freeze({
         "sha256": "21d18d78d73897f9fda95d7fe687793df9df2e7dd5ae48757642f2e5dc67d2dd"
     },
     "evidencias-yoga": {
-        "source": "./assets/documents/unidade-3/MAPA%20DE%20EVID%C3%8ANCIAS%20EFETIVIDADE%20CL%C3%8DNICA%20DA%20PR%C3%81TICA%20DO%20YOGA.pdf",
+        "source": "./assets/documents/unidade-3/u3-mapa-evidencias-yoga.pdf",
         "image": "./assets/images/library/evidencias-yoga.webp",
         "width": 679,
         "height": 960,
@@ -119,7 +119,7 @@ export const libraryPreviews = Object.freeze({
         "sha256": "856fb23b1616c8a9e424b0fe166319826369022cbada4982963f17ab58e6ffd8"
     },
     "evidencias-meditacao": {
-        "source": "./assets/documents/unidade-3/MAPA%20EVID%C3%8ANCIAS%20MEDITA%C3%87%C3%83O.pdf",
+        "source": "./assets/documents/unidade-3/u3-mapa-evidencias-meditacao.pdf",
         "image": "./assets/images/library/evidencias-meditacao.webp",
         "width": 742,
         "height": 960,

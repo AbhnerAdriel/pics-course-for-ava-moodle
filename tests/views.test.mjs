@@ -8,7 +8,7 @@ import {renderUnit} from '../assets/js/views/unit-view.js';
 test('renderiza a página principal sem indicadores de progresso', () => {
     const html = renderHome({course});
     assert.match(html, /data-view="home"/);
-    assert.match(html, /#\/unidade\/introducao\/pagina\/1/);
+    assert.match(html, /href="\.\/projects\/introducao\/index\.html#\/unidade\/introducao\/pagina\/1"/);
     assert.doesNotMatch(html, /<progress\b|curso-progresso|unidade-card-progresso|Continuar/);
     assert.doesNotMatch(html, /\.\/unidade\/introducao\/conteudo\.html/);
 });
@@ -19,11 +19,11 @@ test('abre todos os cards publicados em nova aba, incluindo a Conclusão', () =>
     const conclusionCard = html.match(/<article class="unidade-card unidade-card--disponivel"[^>]*aria-labelledby="unit-conclusao-title">[\s\S]*?<\/article>/)?.[0] || '';
 
     assert.equal(availableCardLinks.length, 7);
-    assert.match(html, /class="unidade-card-link" href="#\/unidade\/introducao\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
+    assert.match(html, /class="unidade-card-link" data-project-link="introducao" data-project-page="1" href="\.\/projects\/introducao\/index\.html#\/unidade\/introducao\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
     assert.match(html, /aria-label="Acessar Apresentação em nova aba"/);
-    assert.match(html, /class="unidade-card-link" href="#\/unidade\/unidade-1\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
+    assert.match(html, /class="unidade-card-link" data-project-link="unidade-1" data-project-page="1" href="\.\/projects\/unidade-1\/index\.html#\/unidade\/unidade-1\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
     assert.match(html, /aria-label="Acessar Introdução às PICS no SUS: princípios e bases legais em nova aba"/);
-    assert.match(conclusionCard, /href="#\/unidade\/conclusao\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
+    assert.match(conclusionCard, /href="\.\/projects\/conclusao\/index\.html#\/unidade\/conclusao\/pagina\/1" target="_blank" rel="noopener noreferrer"/);
     assert.doesNotMatch(conclusionCard, /Conteúdo em preparação|aria-disabled="true"|Em breve/);
 });
 
@@ -427,11 +427,11 @@ test('renderiza leitura complementar, fórum e avaliação como a oitava página
 
     assert.match(pageHtml, /Dialogando com a Prática/);
     assert.match(pageHtml, /src="\.\/assets\/images\/icones-de-conteudo\/dialogando-com-pratica-icon\.png"/);
-    assert.match(pageHtml, /class="pics-resource-hub__action" href="https?:\/\/[^\"]+" data-config-link="forumUrl"/);
+    assert.match(pageHtml, /class="pics-resource-hub__action" href="#" data-config-link="forumUrl"/);
 
     assert.match(pageHtml, /<h3 id="unidade-1-pagina-8-avaliacao-titulo">Conclua a Unidade 1<\/h3>/);
     assert.match(pageHtml, /Responda a 05 questões de múltipla escolha/);
-    assert.match(pageHtml, /class="pics-resource-hub__action" href="https?:\/\/[^\"]+" data-config-link="unitOneAssessmentUrl"/);
+    assert.match(pageHtml, /class="pics-resource-hub__action" href="#" data-config-link="unitOneAssessmentUrl"/);
     assert.equal((pageHtml.match(/class="pics-resource-icon"/g) || []).length, 3);
     assert.doesNotMatch(pageHtml, /pics-resource-panel|recurso-destaque-card|forum-pratica-card|formulario-atividade-card/);
 

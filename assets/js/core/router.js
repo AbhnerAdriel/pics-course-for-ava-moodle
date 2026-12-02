@@ -29,6 +29,19 @@ export function unitPath(slug, page = 1) {
     return `/unidade/${slug}/pagina/${safePage}`;
 }
 
+/** O hash pagina apenas o conteúdo pertencente ao projeto que foi aberto. */
+export function resolveProjectRoute(route, {id, unit = null}) {
+    if (unit) {
+        if (route.name === 'home') return {name: 'unit', slug: unit.slug, page: 1, path: unitPath(unit.slug)};
+        if (route.name === 'unit' && route.slug === unit.slug) return route;
+    } else if (id === 'home' && route.name === 'home') {
+        return route;
+    } else if (id === 'biblioteca' && ['home', 'library'].includes(route.name)) {
+        return {name: 'library', path: '/biblioteca'};
+    }
+    return {name: 'not-found', path: route.path};
+}
+
 export function toHash(path) {
     return `#${normalizeHash(path)}`;
 }

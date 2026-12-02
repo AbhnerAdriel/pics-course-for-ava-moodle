@@ -1,5 +1,6 @@
 import {appConfig} from '../config.js';
-import {toHash, unitPath} from '../core/router.js';
+import {unitPath} from '../core/router.js';
+import {localHash, projectLinkAttributes, safeConnectionUrl} from '../core/project-links.js';
 import {navigationShell} from '../components/navigation-drawer.js';
 
 function progressBar({percent, page, total}) {
@@ -26,14 +27,14 @@ function pagination(unit, page) {
     return `<nav class="paginacao-container" aria-label="Paginação de ${unit.title}">
         <div class="paginacao-botoes">
             <a class="paginacao-botao${page === 1 ? ' is-disabled' : ''}" ${page === 1 ? 'aria-disabled="true" tabindex="-1"' : ''}
-                href="${toHash(unitPath(unit.slug, previous))}" aria-label="Retornar para a página ${previous}"><span class="paginacao-icone" aria-hidden="true">←</span><span>Retornar</span></a>
+                href="${localHash(unitPath(unit.slug, previous))}" aria-label="Retornar para a página ${previous}"><span class="paginacao-icone" aria-hidden="true">←</span><span>Retornar</span></a>
             <p class="paginacao-indicador" aria-live="polite">Página ${page} de ${total}</p>
             <a class="paginacao-botao paginacao-botao-proximo${page === total ? ' is-disabled' : ''}" ${page === total ? 'aria-disabled="true" tabindex="-1"' : ''}
-                href="${toHash(unitPath(unit.slug, next))}" aria-label="Avançar para a página ${next}"><span class="paginacao-icone" aria-hidden="true">→</span><span>Avançar</span></a>
+                href="${localHash(unitPath(unit.slug, next))}" aria-label="Avançar para a página ${next}"><span class="paginacao-icone" aria-hidden="true">→</span><span>Avançar</span></a>
         </div>
         <div class="paginacao-numeros" aria-label="Selecionar página">${unit.pages.map((item, index) => {
             const number = index + 1;
-            return `<a class="paginacao-numero${number === page ? ' is-active' : ''}" href="${toHash(unitPath(unit.slug, number))}"
+            return `<a class="paginacao-numero${number === page ? ' is-active' : ''}" href="${localHash(unitPath(unit.slug, number))}"
                 aria-label="Ir para a página ${number}: ${item.title}" ${number === page ? 'aria-current="page"' : ''}>${number}</a>`;
         }).join('')}</div>
     </nav>`;
@@ -58,7 +59,7 @@ export function renderUnit({course, unit, page}) {
         ${navigationShell({mode: 'unit', course, unit, currentPage: safePage})}
         <header id="banner-conteudo" aria-labelledby="banner-conteudo-titulo"${bannerStyle}>
             <div class="dark-overlay" aria-hidden="true"></div>
-            <div class="voltar-modulo-wrapper"><a class="voltar-modulo-link" href="#/" aria-label="Voltar para a página do módulo">← <span>Voltar ao módulo</span></a></div>
+            <div class="voltar-modulo-wrapper"><a class="voltar-modulo-link" ${projectLinkAttributes('home', {currentProject: unit.slug})} aria-label="Voltar para a página do módulo">← <span>Voltar ao módulo</span></a></div>
             <div id="banner-conteudo-box-textual">
                 <img id="banner-conteudo-logo" src="./assets/images/pnpic-main-logo.webp" alt="Logotipo da Política Nacional de Práticas Integrativas e Complementares" width="640" height="640">
                 <h1 id="banner-conteudo-titulo" tabindex="-1"><span id="banner-conteudo-titulo-unidade">${unit.bannerTitle}</span>${unit.bannerSubtitle}</h1>
@@ -96,8 +97,8 @@ export function bindConfiguredLinks(root = document, config = appConfig) {
     for (const link of links) {
         const key = link.dataset.configLink;
         const url = [config[key], config[link.dataset.configFallback], link.getAttribute('href')]
-            .map(value => typeof value === 'string' ? value.trim() : '')
-            .find(value => value && value !== '#');
+            .map(safeConnectionUrl)
+            .find(Boolean);
         if (url) {
             link.href = url;
             link.target = '_blank';

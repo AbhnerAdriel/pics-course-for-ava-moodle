@@ -14,9 +14,9 @@ test('a Home apresenta a biblioteca no menu e mantém o convite depois das unida
     const invitation = html.indexOf('<section class="biblioteca-convite"');
     assert.ok(invitation > html.indexOf('unit-conclusao-title'));
     assert.ok(invitation < html.indexOf('<footer'));
-    assert.match(html, /href="#\/biblioteca" target="_blank" rel="noopener noreferrer"/);
+    assert.match(html, /href="\.\/projects\/biblioteca\/index\.html" target="_blank" rel="noopener noreferrer"/);
     const menu = html.match(/<aside id="menu-navegacao-lateral"[\s\S]*?<\/aside>/)?.[0] || '';
-    assert.match(menu, /<a class="menu-link" href="#\/biblioteca">Biblioteca Digital do Módulo<\/a>/);
+    assert.match(menu, /<a class="menu-link" data-project-link="biblioteca" data-project-page="1" href="\.\/projects\/biblioteca\/index\.html">Biblioteca Digital do Módulo<\/a>/);
     assert.doesNotMatch(html, /biblioteca-filtros|biblioteca-galeria/);
     assert.deepEqual(parseRoute('#/biblioteca'), {name: 'library', path: '/biblioteca'});
 });

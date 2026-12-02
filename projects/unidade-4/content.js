@@ -1,6 +1,6 @@
-import {appConfig} from '../../config.js';
-import {unitFourSourcePages} from './unidade-4-content.js';
-import {groupPurposes, mapNodes, practiceScripts, matchingTerms, matchingTargets, unitFourMessages} from './unidade-4-interactions.js';
+import {appConfig} from '../../assets/js/config.js';
+import {unitFourSourcePages} from './source-content.js';
+import {groupPurposes, mapNodes, practiceScripts, matchingTerms, matchingTargets, unitFourMessages} from './interactions.js';
 
 const escapeText = value => String(value).replace(/[&<>"']/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character]));
 

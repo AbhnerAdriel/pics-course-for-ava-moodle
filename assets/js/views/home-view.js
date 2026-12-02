@@ -1,5 +1,4 @@
-import {unitsBySlug} from '../data/course.js';
-import {toHash, unitPath} from '../core/router.js';
+import {projectLinkAttributes} from '../core/project-links.js';
 import {navigationShell} from '../components/navigation-drawer.js';
 import {libraryIcon} from '../components/library-icons.js';
 
@@ -9,11 +8,10 @@ const bookIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 </svg>`;
 
 function unitCard(unit) {
-    const data = unitsBySlug.get(unit.slug);
-    const available = Boolean(unit.available && data);
+    const available = Boolean(unit.available);
 
     return `<article class="unidade-card${available ? ' unidade-card--disponivel' : ''}" role="listitem" aria-labelledby="unit-${unit.slug}-title">
-        ${available ? `<a class="unidade-card-link" href="${toHash(unitPath(unit.slug, 1))}" target="_blank" rel="noopener noreferrer"
+        ${available ? `<a class="unidade-card-link" ${projectLinkAttributes(unit.slug, {currentProject: 'home'})} target="_blank" rel="noopener noreferrer"
             aria-label="Acessar ${unit.title} em nova aba"></a>` : ''}
         <div class="unidade-card-imagem">
             <img src="${unit.image}" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -72,7 +70,7 @@ export function renderHome({course}) {
                     <ul class="biblioteca-convite__formatos" aria-label="Tipos de materiais disponíveis">
                         <li>${libraryIcon('pdf')}PDFs</li><li>${libraryIcon('video')}Vídeos</li><li>${libraryIcon('link')}Links externos</li>
                     </ul>
-                    <a class="biblioteca-botao" href="#/biblioteca" target="_blank" rel="noopener noreferrer"
+                    <a class="biblioteca-botao" ${projectLinkAttributes('biblioteca', {currentProject: 'home'})} target="_blank" rel="noopener noreferrer"
                         aria-label="Acessar a Biblioteca Digital do Módulo em nova aba">Acessar a biblioteca ${libraryIcon('external')}</a>
                     <span class="biblioteca-convite__nota">Abre em uma nova aba</span>
                 </div>

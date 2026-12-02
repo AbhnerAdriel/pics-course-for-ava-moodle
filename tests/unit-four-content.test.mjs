@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {course, unitsBySlug} from '../assets/js/data/course.js';
-import {unitFour} from '../assets/js/data/units/unidade-4.js';
-import {unitFourSourcePages} from '../assets/js/data/units/unidade-4-content.js';
-import {groupPurposes, mapNodes, practiceScripts, matchingTerms, matchingTargets, unitFourMessages} from '../assets/js/data/units/unidade-4-interactions.js';
+import {unitFour} from '../projects/unidade-4/content.js';
+import {unitFourSourcePages} from '../projects/unidade-4/source-content.js';
+import {groupPurposes, mapNodes, practiceScripts, matchingTerms, matchingTargets, unitFourMessages} from '../projects/unidade-4/interactions.js';
 import {renderUnit} from '../assets/js/views/unit-view.js';
 import {parseRoute, toHash, unitPath} from '../assets/js/core/router.js';
 
@@ -57,7 +57,9 @@ test('preserva os textos pedagógicos após as adaptações de apresentação', 
         const visibleText = (index === 0 ? page.slice(5) : page)
             .filter(segment => index !== 5 || !forumPresentationLabels.has(segment)).map(segment => [
             '[Acolhimento e contextualização]', '[Encerramento e continuidade]', '[Referências e materiais complementares]',
-        ].includes(segment) ? segment.slice(1, -1) : segment);
+        ].includes(segment) ? segment.slice(1, -1) : segment === 'Tema: Práticas integradas à atuação dos ACS e ACE - Parte I'
+            // O conteúdo publicado já corrigia o tema herdado do material-fonte.
+            ? 'Tema: Campo de atuação no território e PICS como estratégia de cuidado integral' : segment);
         for (const segment of visibleText) {
             const position = text.indexOf(segment, offset);
             assert.ok(position >= 0, `Página ${index + 1}: trecho ausente, alterado ou fora da ordem: ${segment}`);
@@ -145,7 +147,7 @@ test('oferece os componentes acessíveis do projeto sem restringir a atividade a
     assert.equal((activity.match(/<button\b[^>]*data-matching-target=/g) || []).length, 4);
     assert.match(activity, /data-matching-progress aria-live="polite"/);
     assert.match(activity, /data-matching-result hidden aria-live="polite"/);
-    assert.match(activity, /data-config-link="unitFourForumUrl" data-config-fallback="forumUrl"/);
+    assert.match(activity, /href="#" data-config-link="unitFourForumUrl"/);
 });
 
 test('os destinos de leitura e referências de acessibilidade existem e não duplicam IDs', () => {

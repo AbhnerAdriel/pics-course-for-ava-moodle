@@ -1,5 +1,5 @@
-import {unitTwoQuestions} from '../data/units/unidade-2.js';
-import {appConfig} from '../config.js';
+import {unitTwoQuestions} from './content.js';
+import {appConfig} from '../../assets/js/config.js';
 
 let readingDestination = null;
 

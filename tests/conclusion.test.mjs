@@ -24,7 +24,7 @@ test('cada avaliação abre o destino solicitado em nova aba e identifica o avis
     for (const [index, key] of ['selfAssessmentUrl', 'moduleAssessmentUrl'].entries()) {
         const expected = `https://docenciaimpar.com.br/mod/quiz/view.php?id=${12 + index}`;
         assert.equal(appConfig[key], expected);
-        assert.ok(buttons[index].includes(`href="${expected}"`));
+        assert.ok(buttons[index].includes('href="#"'));
         assert.ok(buttons[index].includes(`data-config-link="${key}"`));
         assert.match(buttons[index], /target="_blank" rel="noopener noreferrer"/);
         const noteId = buttons[index].match(/aria-describedby="([^"]+)"/)[1];

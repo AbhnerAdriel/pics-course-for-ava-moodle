@@ -1,5 +1,5 @@
 import {appConfig} from '../config.js';
-import {course} from './course.js';
+import {course} from './catalog.js';
 import {slideDecks} from './slide-decks.js';
 import {libraryPreviews} from './library-previews.js';
 

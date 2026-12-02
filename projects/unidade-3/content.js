@@ -1,6 +1,6 @@
-﻿import {appConfig} from '../../config.js';
-import {unitThreeSourcePages} from './unidade-3-content.js';
-import {ASHTANGA_PILLARS, BENEFIT_ACCORDION, MAP_NODES, MEDITATION_STEPS, matchingTerms, matchingTargets, unitThreeMessages} from './unidade-3-interactions.js';
+﻿import {appConfig} from '../../assets/js/config.js';
+import {unitThreeSourcePages} from './source-content.js';
+import {ASHTANGA_PILLARS, BENEFIT_ACCORDION, MAP_NODES, MEDITATION_STEPS, matchingTerms, matchingTargets, unitThreeMessages} from './interactions.js';
 
 const escapeText = value => String(value).replace(/[&<>"']/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character]));
 

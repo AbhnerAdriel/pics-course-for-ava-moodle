@@ -28,12 +28,12 @@ function anchor(href, key = 'forumUrl', fallback) {
 
 const rootFor = links => ({querySelectorAll: () => links});
 
-test('habilita fórum e avaliação da página 8 pelo href quando a configuração está vazia', () => {
+test('habilita fórum e avaliação da página 8 pelas conexões centralizadas', () => {
     const page = unitsBySlug.get('unidade-1').pages[7].html;
     const markup = [...page.matchAll(/<a\b[^>]*data-config-link="([^"]+)"[^>]*>/g)];
     assert.equal(markup.length, 2);
     const links = markup.map(([tag, key]) => anchor(tag.match(/\bhref="([^"]+)"/)[1], key));
-    const destinations = links.map(link => link.href);
+    const destinations = ['https://docenciaimpar.com.br/mod/forum/view.php?id=6', 'https://docenciaimpar.com.br/mod/quiz/view.php?id=2'];
     const cleanup = bindConfiguredLinks(rootFor(links));
     links.forEach((link, index) => {
         assert.equal(link.href, destinations[index]);

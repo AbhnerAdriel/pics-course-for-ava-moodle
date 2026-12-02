@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {course, unitsBySlug} from '../assets/js/data/course.js';
-import {unitTwo, unitTwoQuestions} from '../assets/js/data/units/unidade-2.js';
-import {evaluateUnitTwoAnswers} from '../assets/js/components/unit-two-tools.js';
+import {unitTwo, unitTwoQuestions} from '../projects/unidade-2/content.js';
+import {evaluateUnitTwoAnswers} from '../projects/unidade-2/tools.js';
 import {renderUnit} from '../assets/js/views/unit-view.js';
 import {parseRoute} from '../assets/js/core/router.js';
 

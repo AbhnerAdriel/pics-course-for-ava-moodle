@@ -1,5 +1,5 @@
-import {slideDownload} from '../../components/slide-download.js';
-import {slideIllustration} from '../../components/slide-illustrations.js';
+import {slideDownload} from '../../assets/js/components/slide-download.js';
+import {slideIllustration} from '../../assets/js/components/slide-illustrations.js';
 
 // Transcrição do infográfico figura2-plantas-uso-seguro.png, organizada em slides.
 const slides = [

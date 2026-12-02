@@ -1,5 +1,5 @@
-import {appConfig} from '../config.js';
-import {matchingTerms, matchingTargets, unitThreeMessages} from '../data/units/unidade-3-interactions.js';
+import {appConfig} from '../../assets/js/config.js';
+import {matchingTerms, matchingTargets, unitThreeMessages} from './interactions.js';
 
 const activeBindings = new WeakMap();
 

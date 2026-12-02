@@ -1,4 +1,4 @@
-/* Camada da aplicação SPA. Mantém a identidade visual existente e adiciona estados de aplicação. */
+/* Identidade visual e estados comuns aos projetos do curso. */
 :root {
     --app-focus: #005fcc;
     --app-surface: #ffffff;
@@ -33,6 +33,11 @@ body { min-height: 100vh; }
     min-height: 100vh;
     overflow-anchor: none;
 }
+/* O iframe externo mede body.scrollHeight; sua altura não pode ser o piso do conteúdo. */
+html.is-embedded,
+html.is-embedded body,
+html.is-embedded #app,
+html.is-embedded .app-status { min-height: 0; }
 .route-view { animation: route-enter 220ms ease-out both; }
 @keyframes route-enter {
     from { opacity: 0; transform: translateY(6px); }
@@ -72,6 +77,8 @@ body { min-height: 100vh; }
 
 .app-live-region {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 1px;
     height: 1px;
     overflow: hidden;
@@ -108,6 +115,16 @@ body { min-height: 100vh; }
 .unidade-card--disponivel:focus-within .unidade-card-botao {
     background-color: var(--app-primary-dark);
     transform: translateY(-2px);
+}
+.unidade-card.is-connection-disabled,
+.unidade-card.is-connection-disabled .unidade-card-link {
+    cursor: not-allowed;
+}
+.unidade-card.is-connection-disabled .unidade-card-botao {
+    background-color: var(--app-muted);
+    opacity: 0.65;
+    filter: grayscale(1);
+    transform: none;
 }
 .unidade-card-status {
     display: inline-flex;

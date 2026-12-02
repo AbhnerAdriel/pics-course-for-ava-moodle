@@ -328,7 +328,7 @@ export const unitTwo = {
 
                         <p class="formulario-atividade-descricao">Registre suas observações no fórum, aproveite para conhecer a realidade dos participantes do módulo e converse com eles sobre a temática.</p>
 
-                        <a class="formulario-atividade-botao" href="https://docenciaimpar.com.br/mod/forum/view.php?id=7" data-config-link="unitTwoForumUrl" data-config-fallback="forumUrl" aria-label="Acessar o fórum Dialogando com a Prática da Unidade 2">
+                        <a class="formulario-atividade-botao" href="#" data-config-link="unitTwoForumUrl" aria-label="Acessar o fórum Dialogando com a Prática da Unidade 2">
                             Acessar fórum
                             <span aria-hidden="true">→</span>
                         </a>

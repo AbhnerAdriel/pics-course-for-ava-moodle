@@ -1,4 +1,4 @@
-import {toHash, unitPath} from '../core/router.js';
+import {projectLinkAttributes, bindProjectLinks} from '../core/project-links.js';
 import {navigationShell} from '../components/navigation-drawer.js';
 import {libraryIcon} from '../components/library-icons.js';
 import {artifactTypes, libraryCategories, libraryArtifacts, filterLibraryArtifacts} from '../data/library.js';
@@ -38,7 +38,7 @@ function artifactCard(artifact) {
             <span class="biblioteca-card__assunto">${artifact.categoryLabel}</span>
             <h3 id="artifact-${artifact.id}">${escapeText(artifact.title)}</h3>
             <p>${escapeText(artifact.description)}</p>
-            <a class="biblioteca-card__origem" href="${toHash(unitPath(artifact.unit, artifact.page))}" target="_blank" rel="noopener noreferrer"
+            <a class="biblioteca-card__origem" ${projectLinkAttributes(artifact.unit, {page: artifact.page, currentProject: 'biblioteca'})} target="_blank" rel="noopener noreferrer"
                 aria-label="Ver ${escapeText(artifact.title)} na ${artifact.unitLabel}, página ${artifact.page}, em nova aba">Ver na unidade ${libraryIcon('arrow')}</a>
         </div>
         <div class="biblioteca-card__acoes">${artifactActions(artifact)}</div>
@@ -79,7 +79,7 @@ export function renderLibrary({course}) {
         <header class="biblioteca-banner" aria-labelledby="biblioteca-titulo">
             <div class="biblioteca-banner__overlay" aria-hidden="true"></div>
             <div class="biblioteca-banner__interior">
-                <a class="biblioteca-voltar" href="#/">← Voltar ao módulo</a>
+                <a class="biblioteca-voltar" ${projectLinkAttributes('home', {currentProject: 'biblioteca'})}>← Voltar ao módulo</a>
                 <img class="biblioteca-banner__logo" src="./assets/images/pnpic-main-logo.webp" width="640" height="640"
                     alt="Logotipo da Política Nacional de Práticas Integrativas e Complementares">
                 <span class="biblioteca-etiqueta">Seu acervo de aprendizagem</span>
@@ -139,6 +139,7 @@ export function bindLibrary(root = document) {
         const page = libraryPage(filtered, currentPage);
         currentPage = page.current;
         results.innerHTML = renderLibraryResults(filtered, currentPage);
+        bindProjectLinks(results);
         const total = filtered.length;
         count.textContent = `${total} ${total === 1 ? 'material encontrado' : 'materiais encontrados'}${total ? ` · Mostrando ${page.start + 1}–${page.end}` : ''}`;
         clear.hidden = !Object.values(filters).some(Boolean);

@@ -1,15 +1,18 @@
 {
-  "name": "pics-modulo-01-spa",
+  "name": "pics-modulo-01-moodle-projects",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SPA acessível e compatível com publicação como pacote HTML no Moodle.",
+  "description": "Nove projetos HTML independentes para recursos Arquivo do Moodle.",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "export:slides": "node scripts/export-slide-pdfs.mjs",
     "export:library": "node scripts/export-library-previews.mjs",
     "test": "node --test",
     "validate": "node scripts/validate.mjs",
-    "check": "npm run validate && npm test"
+    "check": "npm run validate && npm test",
+    "build": "node scripts/build-projects.mjs",
+    "smoke": "node scripts/smoke-projects.mjs",
+    "smoke:iframe": "node scripts/smoke-iframe.mjs"
   }
 }

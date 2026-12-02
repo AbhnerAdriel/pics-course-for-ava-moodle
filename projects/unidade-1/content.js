@@ -1,5 +1,5 @@
-import {slideDownload} from '../../components/slide-download.js';
-import {slideIllustration} from '../../components/slide-illustrations.js';
+import {slideDownload} from '../../assets/js/components/slide-download.js';
+import {slideIllustration} from '../../assets/js/components/slide-illustrations.js';
 
 export const unitOne = {
     slug: 'unidade-1',
@@ -849,7 +849,7 @@ export const unitOne = {
                             <p class="pics-resource-format">Dialogando com a prática · Fórum</p>
                             <h3 id="unidade-1-pagina-8-forum-titulo">Leve o conteúdo ao território</h3>
                             <p id="unidade-1-pagina-8-forum-descricao">Compartilhe experiências e relacione a unidade com a atuação cotidiana dos ACS e ACE.</p>
-                            <a class="pics-resource-hub__action" href="https://docenciaimpar.com.br/mod/forum/view.php?id=6" data-config-link="forumUrl" aria-label="Acessar o fórum Dialogando com a Prática">Acessar fórum <span aria-hidden="true">→</span></a>
+                            <a class="pics-resource-hub__action" href="#" data-config-link="forumUrl" aria-label="Acessar o fórum Dialogando com a Prática">Acessar fórum <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
@@ -859,7 +859,7 @@ export const unitOne = {
                             <p class="pics-resource-format">Avaliação · Questionário</p>
                             <h3 id="unidade-1-pagina-8-avaliacao-titulo">Conclua a Unidade 1</h3>
                             <p id="unidade-1-pagina-8-avaliacao-descricao">Responda a 05 questões de múltipla escolha e verifique os pontos essenciais do percurso.</p>
-                            <a class="pics-resource-hub__action" href="https://docenciaimpar.com.br/mod/quiz/view.php?id=2" data-config-link="unitOneAssessmentUrl" aria-label="Acessar a avaliação da Unidade 1">Iniciar avaliação <span aria-hidden="true">→</span></a>
+                            <a class="pics-resource-hub__action" href="#" data-config-link="unitOneAssessmentUrl" aria-label="Acessar a avaliação da Unidade 1">Iniciar avaliação <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
                 </div>

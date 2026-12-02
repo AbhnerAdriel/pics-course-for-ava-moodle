@@ -91,7 +91,7 @@ try {
         // A navegação e a avaliação não dependem da assinatura dos eventos de Page.
         await cdp('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
         await cdp('Emulation.setEmulatedMedia', {media: 'screen'});
-        await cdp('Page.navigate', {url: `${origin}/#/unidade/${deck.unit}/pagina/${deck.page}`});
+        await cdp('Page.navigate', {url: `${origin}/projects/${deck.unit}/index.html#/unidade/${deck.unit}/pagina/${deck.page}`});
         let ready = false;
         for (let attempt = 0; attempt < 100; attempt++) {
             ready = await evaluate(`Boolean(document.querySelector(${JSON.stringify(deck.selector)})?.dataset.enhanced === 'true' && document.querySelector('#pagina-conteudo')?.dataset.contentEnhanced === 'true' && document.querySelector('#route-stylesheet')?.sheet)`);

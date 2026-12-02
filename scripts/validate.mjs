@@ -1,20 +1,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {projectIds, collectProjectFiles} from './build-projects.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const required = [
+    'course-connections.js', 'assets/js/data/catalog.js', 'assets/js/core/project-links.js',
+    'assets/css/practice-content.css',
+    ...projectIds.flatMap(id => [`projects/${id}/index.html`, `projects/${id}/project.js`]),
     'index.html', 'assets/js/app.js', 'assets/css/app.css', 'assets/css/content-typography.css',
     'assets/css/unit-content.css', 'assets/js/components/unit-content.js',
     'assets/css/biblioteca.css', 'assets/js/data/library.js', 'assets/js/views/library-view.js',
     'assets/js/components/library-icons.js',
-    'assets/js/data/units/introducao.js', 'assets/js/data/units/boas-vindas.js', 'assets/js/data/units/unidade-1.js',
-    'assets/js/data/units/conclusao.js',
-    'assets/js/data/units/unidade-2.js', 'assets/css/unidade-2.css', 'assets/js/components/unit-two-tools.js',
-    'assets/js/data/units/unidade-3.js', 'assets/js/data/units/unidade-3-content.js',
-    'assets/js/data/units/unidade-3-interactions.js', 'assets/css/unidade-3.css', 'assets/js/components/unit-three-tools.js',
-    'assets/js/data/units/unidade-4.js', 'assets/js/data/units/unidade-4-content.js',
-    'assets/js/data/units/unidade-4-interactions.js', 'assets/css/unidade-4.css', 'assets/js/components/unit-four-tools.js',
+    'projects/introducao/content.js', 'projects/boas-vindas/content.js', 'projects/unidade-1/content.js',
+    'projects/conclusao/content.js',
+    'projects/unidade-2/content.js', 'projects/unidade-2/styles.css', 'projects/unidade-2/tools.js',
+    'projects/unidade-3/content.js', 'projects/unidade-3/source-content.js',
+    'projects/unidade-3/interactions.js', 'projects/unidade-3/styles.css', 'projects/unidade-3/tools.js',
+    'projects/unidade-4/content.js', 'projects/unidade-4/source-content.js',
+    'projects/unidade-4/interactions.js', 'projects/unidade-4/styles.css', 'projects/unidade-4/tools.js',
     'assets/images/pnpic-main-logo.webp', 'assets/images/instituicoes-rodape.webp',
     'assets/images/unidades/unidade-01/figura-01-unidade-01.webp',
     'assets/images/unidades/unidade-01/figura-02-unidade-01.webp',
@@ -112,33 +116,11 @@ if (flipbookPdfSignature !== '%PDF-') {
     process.exit(1);
 }
 
-const shellHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const asset of [
-    './assets/css/unit-content.css',
-    './assets/css/biblioteca.css',
-    './assets/css/unidade-2.css',
-    './assets/css/unidade-3.css',
-    './assets/css/unidade-4.css',
-    './assets/flipbook/css/flipbook.css',
-    './assets/flipbook/js/flipbook.js',
-    './assets/video/css/video-component.css',
-    './assets/video/js/video-component.js',
-    './assets/horizontal-timeline/css/horizontal-timeline.css',
-    './assets/horizontal-timeline/js/horizontal-timeline.js',
-    './assets/pillar-stack/css/pillar-stack.css',
-    './assets/pillar-stack/js/pillar-stack.js',
-]) {
-    const occurrences = shellHtml.split(asset).length - 1;
-    if (occurrences !== 1) {
-        console.error(`Integração de componente inválida: ${asset} deve ser carregado exatamente uma vez.`);
-        process.exit(1);
-    }
-}
-
 const files = [];
 function walk(dir) {
     for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
         const full = path.join(dir, entry.name);
+        if (['.git', 'dist', 'node_modules'].includes(entry.name)) continue;
         if (entry.isDirectory()) walk(full); else files.push(full);
     }
 }
@@ -148,4 +130,13 @@ if (forbidden.length) {
     console.error('Nomes de arquivo não portáveis:', forbidden.map((f) => path.relative(root, f)).join(', '));
     process.exit(1);
 }
-console.log(`Validação concluída: ${files.length} arquivos verificados.`);
+for (const id of projectIds) {
+    const html = fs.readFileSync(path.join(root, `projects/${id}/index.html`), 'utf8');
+    if (!html.includes(`data-project="${id}"`) || !html.includes('<base href="../../">')) {
+        throw new Error(`Entrada do projeto inválida: ${id}`);
+    }
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]);
+    if (new Set(assets).size !== assets.length) throw new Error(`Dependência duplicada em ${id}.`);
+    await collectProjectFiles(id);
+}
+console.log(`Validação concluída: ${files.length} arquivos e ${projectIds.length} projetos independentes verificados.`);

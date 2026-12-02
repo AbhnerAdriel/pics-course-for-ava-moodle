@@ -1,10 +1,10 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {unitThree} from '../assets/js/data/units/unidade-3.js';
+import {unitThree} from '../projects/unidade-3/content.js';
 import {course, unitsBySlug} from '../assets/js/data/course.js';
-import * as data from '../assets/js/data/units/unidade-3-interactions.js';
-import {evaluateUnitThreeMatches} from '../assets/js/components/unit-three-tools.js';
+import * as data from '../projects/unidade-3/interactions.js';
+import {evaluateUnitThreeMatches} from '../projects/unidade-3/tools.js';
 const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/unit-three-source-text.json',import.meta.url),'utf8'));
 const decode=html=>html.replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const html=unitThree.pages.map(p=>p.html).join('\n');

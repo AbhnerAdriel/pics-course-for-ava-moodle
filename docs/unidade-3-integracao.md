@@ -13,9 +13,9 @@ As cinco páginas do rascunho foram mantidas na ordem original, com a nova separ
 5. Refletir, praticar e encerrar
 6. Referências e materiais complementares
 
-O conteúdo fica em `assets/js/data/units/unidade-3-content.js` e os dados das interações em `unidade-3-interactions.js`. O módulo `unidade-3.js` adapta esses dados ao contrato de páginas do curso. A unidade está registrada em `course.js`, disponível na página inicial, no menu e na paginação, com acompanhamento de progresso pelo mecanismo existente.
+O conteúdo fica em `projects/unidade-3/source-content.js` e os dados das interações em `projects/unidade-3/interactions.js`. O módulo `projects/unidade-3/content.js` adapta esses dados ao contrato de páginas do curso, com entrada própria em `projects/unidade-3/index.html`. A unidade tem metadados em `assets/js/data/catalog.js`, disponível na página inicial e no menu por links configuráveis, com acompanhamento de progresso pelo mecanismo existente.
 
-A apresentação reutiliza os estilos de leitura, títulos, chamadas, abas e botões da Unidade 2. `assets/css/unidade-3.css` acrescenta os ajustes locais de composição e responsividade. Não foram modificados os conteúdos ou componentes das outras unidades.
+A apresentação reutiliza os estilos de leitura, títulos, chamadas, abas e botões da Unidade 2. `projects/unidade-3/styles.css` acrescenta os ajustes locais de composição e responsividade. Não foram modificados os conteúdos ou componentes das outras unidades.
 
 ## Fidelidade ao material
 
@@ -43,7 +43,7 @@ Também não vieram os áudios de meditação guiada, a URL do fórum nem os cin
 
 Os rótulos e referências dos materiais foram preservados. Os links de download desses arquivos ficam desativados enquanto não há arquivo ou URL real, evitando solicitações locais que retornariam 404. Os links externos originais para AVASUS e BVS permanecem disponíveis.
 
-Em `assets/js/config.js`, configurar `unitThreeForumUrl`, `unitThreeMeditationAudioUrl` e `unitThreeDocuments`. O último é um objeto que relaciona os nomes acima a caminhos locais ou URLs reais. O fórum também aceita o `forumUrl` geral já existente. Nenhum áudio ou PDF fictício foi gerado.
+Na seção `activities` de `course-connections.js`, configurar `unitThreeForumUrl` e `unitThreeMeditationAudioUrl`. Em `assets/js/config.js`, `unitThreeDocuments` relaciona os nomes acima a caminhos locais ou URLs reais. Limpar a URL do fórum desativa seu botão. Nenhum áudio ou PDF fictício foi gerado.
 
 ## Verificação
 
